@@ -2,7 +2,7 @@
    (each file exports GET / POST / ... taking a Request and returning a Response).
    Usage: npm run dev   then open http://localhost:3000 */
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -23,13 +23,16 @@ const TYPES = {
 async function api(req, res, url) {
   const name = url.pathname.slice(5).replace(/\/$/, "");
   if (!/^[a-z0-9/_-]+$/i.test(name)) return send(res, 404, "Not found");
+  /* api/a/b.js, or a dynamic api/a/[param].js like Vercel */
+  const dir = join(ROOT, "api", name, "..");
+  const candidates = [join(ROOT, "api", name + ".js")];
+  try { for (const f of await readdir(dir)) if (/^\[\w+\]\.js$/.test(f)) candidates.push(join(dir, f)); } catch { /* no such folder */ }
   let mod;
-  try {
-    mod = await import(pathToFileURL(join(ROOT, "api", name + ".js")).href + "?t=" + Date.now());
-  } catch (e) {
-    if (e.code === "ERR_MODULE_NOT_FOUND") return send(res, 404, "Not found");
-    throw e;
+  for (const file of candidates) {
+    try { mod = await import(pathToFileURL(file).href + "?t=" + Date.now()); break; }
+    catch (e) { if (e.code !== "ERR_MODULE_NOT_FOUND") throw e; }
   }
+  if (!mod) return send(res, 404, "Not found");
   const handler = mod[req.method];
   if (!handler) return send(res, 405, "Method not allowed");
   const chunks = [];

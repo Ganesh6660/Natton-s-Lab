@@ -93,7 +93,7 @@ test("the clock stops during the celebration, and the next mission can't start e
 
 test("too-fast mixes are refused and nothing changes", () => {
   const s = E.newRound("pro", T0);
-  assert.throws(() => E.mix(s, atomsOf(s.mission.id), go(s) + 150), { code: "too_fast" });
+  assert.throws(() => E.mix(s, atomsOf(s.mission.id), go(s) + 550), { code: "too_fast" });
   assert.throws(() => E.mix(s, atomsOf(s.mission.id), T0), { code: "too_early" });
   assert.equal(s.points, 0);
 });

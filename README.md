@@ -125,7 +125,7 @@ public/               the game (served as is, no build step)
   js/api.js           talking to the server, with retries
   js/main.js          wiring, keyboard, idle timers
   assets/             logos and fonts
-api/                  Vercel serverless functions (round/start, mix, next, skip, hint, end, save; leaderboard)
+api/                  Vercel serverless functions: round/[action].js (start, mix, next, skip, hint, end, save), leaderboard
 lib/                  server code: engine.js (the rules), molecules.js (answers), store.js (Supabase), names.js
 supabase/schema.sql   database tables, paste into Supabase
 scripts/dev.mjs       local dev server
