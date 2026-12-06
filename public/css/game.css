@@ -29,7 +29,7 @@
 .robozone{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;height:100%;padding-bottom:4px}
 .robozone .bubble{max-width:330px;align-self:stretch}
 .robozone .robo{width:clamp(150px,30vh,240px)}
-.center{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end}
+.center{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;min-height:0;justify-content:flex-end}
 
 .mission{width:100%;max-width:560px;background:#fff;border-radius:var(--r);padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 6px 0 var(--line);border:3px solid transparent}
 .mission .ico{width:60px;height:60px;border-radius:18px;background:var(--cyan-l);display:grid;place-items:center}
@@ -43,7 +43,8 @@
 .formula{font:800 34px/1 "Baloo 2",sans-serif;color:var(--blue);background:#EEF4FF;border-radius:16px;padding:10px 14px}
 .formula sub{font-size:.6em}
 
-.flaskwrap{position:relative;height:clamp(170px,calc(100vh - 440px),330px);aspect-ratio:240/300}
+/* the flask takes the height left over by the mission card and the buttons, so a two-line mission never pushes MIX under the tray */
+.flaskwrap{position:relative;flex:1 1 0;min-height:120px;max-height:330px;aspect-ratio:240/300}
 .flaskwrap>div:first-child,.flask-svg{position:absolute;inset:0;width:100%;height:100%}
 .fl-bub{fill:#fff;opacity:0;animation:rise 3.4s ease-in infinite}
 .fl-liq{animation:slosh 4s ease-in-out infinite}
@@ -144,7 +145,7 @@
   .robozone .robo{width:86px;flex:none;order:-1}
   .robozone .bubble{font-size:16px;padding:10px 14px;max-width:none;flex:1}
   .robozone .bubble::after{left:-13px;top:50%;bottom:auto;transform:translateY(-50%) rotate(135deg)}
-  .flaskwrap{order:3;align-self:center;height:clamp(150px,calc(100vh - 590px),260px)}
+  .flaskwrap{order:3;align-self:center;flex:none;min-height:0;height:clamp(150px,calc(100vh - 590px),260px)}
   .actions{order:4;justify-content:center}
   .actions{gap:10px}
   .btn.mix{min-width:150px;min-height:58px;font-size:28px;padding:0 20px}
