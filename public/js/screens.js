@@ -85,12 +85,14 @@ NL.ui = (function () {
 
   /* first atom still missing from the recipe (in recipe order), or null */
   function nextNeeded(s) {
+    if (!s.mission || !s.mission.recipe) return null;
     const have = count(s.flask);
     for (const [e, n] of Object.entries(s.mission.recipe)) if ((have[e] || 0) < n) return e;
     return null;
   }
   /* atoms in the flask that are not part of the recipe or are too many */
   function extras(s) {
+    if (!s.mission || !s.mission.recipe) return [];
     const left = Object.assign({}, s.mission.recipe), out = [];
     s.flask.forEach((e, i) => { if (left[e] > 0) left[e]--; else out.push(i); });
     return out;
@@ -114,7 +116,7 @@ NL.ui = (function () {
       const e = b.dataset.e;
       b.classList.toggle('glow', !!(showGlow && e === need));
       const old = b.querySelector('.badge'); if (old) old.remove();
-      if (s.diff && s.mission) {
+      if (s.diff && s.mission && s.mission.recipe) {
         const miss = (s.mission.recipe[e] || 0) - (have[e] || 0);
         if (miss > 0) b.insertAdjacentHTML('beforeend', `<span class="badge add">+${miss}</span>`);
       }
@@ -152,7 +154,7 @@ NL.ui = (function () {
   function renderShelf(built) {
     const shown = built.slice(-5).reverse(), more = built.length - shown.length;
     const byId = id => NL.MOLECULES.find(m => m.id === id);
-    $('jars').innerHTML = shown.map(id => `<div class="jar">${art.mol(id)}${esc(byId(id).name)}</div>`).join('') +
+    $('jars').innerHTML = shown.map(id => `<div class="jar">${art.mol(id)}${esc((byId(id) || {}).name || '')}</div>`).join('') +
       (more > 0 ? `<div class="jar more">+${more} more</div>` : '') + '<div class="jar empty">?</div>';
   }
 
@@ -230,7 +232,7 @@ NL.ui = (function () {
   const COLORS = ['#FF6FA8', '#2F6FD6', '#5CC94B', '#A66BFF', '#FF8A2A', '#1EC8E8', '#2FBF63', '#FF4B4B', '#3B7BFF', '#E8A91F'];
   const CROWN = '<svg class="crown" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24L1 6l10 8 9-12 9 12 10-8-2 18z" fill="#FFC93C" stroke="#16295E" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="17" r="3" fill="#FF4B4B"/></svg>';
   const SMALLSTAR = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#FFC93C" stroke="#16295E" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  function renderBoard(mode, myId, myName) {
+  function renderBoard(mode, myId, myName, loading) {
     document.querySelectorAll('#boardTabs [data-board]').forEach(b => b.setAttribute('aria-pressed', b.dataset.board === mode));
     const top = NL.board.top(10, mode);
     const pod = (e, place) => {
@@ -244,8 +246,8 @@ NL.ui = (function () {
     $('list').innerHTML = rest.length ? rest.map((e, k) => {
       const me = e.id === myId;
       return `<div class="row${me ? ' me' : ''}" style="animation-delay:${.15 + k * .07}s"><span class="rk">${k + 4}</span><span class="a" style="background:${COLORS[(k + 3) % COLORS.length]}">${esc(e.name.charAt(0))}</span><span class="n">${esc(e.name)}${me ? '<span class="you">That\'s you!</span>' : ''}</span><span class="st">${SMALLSTAR.repeat(e.stars || 1)}</span><span class="s">${fmt(e.points)}</span></div>`;
-    }).join('') : `<div class="none">${top.length < 3 ? 'Places 4 to 10 are waiting for you!' : 'Places 4 to 10 are still open!'}</div>`;
-    const line = myName ? NL.fill(NL.LINES.board, { player: esc(myName) }) : (top.length ? NL.LINES.boardIdle : NL.LINES.boardEmpty);
+    }).join('') : loading ? '' : `<div class="none">${top.length < 3 ? 'Places 4 to 10 are waiting for you!' : 'Places 4 to 10 are still open!'}</div>`;
+    const line = loading ? NL.LINES.boardLoading : myName ? NL.fill(NL.LINES.board, { player: esc(myName) }) : (top.length ? NL.LINES.boardIdle : NL.LINES.boardEmpty);
     $('boardBubble').innerHTML = line;
   }
   function renderBack(secsLeft, total) {

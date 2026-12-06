@@ -8,20 +8,55 @@ Made for the NATTON SkillX Junior exhibition stall.
 You need Node.js 22 or newer.
 
 ```bash
+npm install
 npm run dev     # then open http://localhost:3000
-npm test        # checks the molecule data
+npm test        # game rules, cheat guards and molecule data
 ```
 
 The dev server serves `public/` and runs the `api/` functions the same way Vercel does,
 with the same security headers from `vercel.json`.
+
+Without Supabase keys, the dev server keeps rounds and scores in memory (they reset when it
+stops). That is fine for trying things out. To use the real database locally, copy
+`.env.example` to `.env.local` and fill it in. `.env.local` is never committed.
+
+## Set up the database (Supabase)
+
+1. Create a Supabase project (region: Mumbai, close to the Vercel server).
+2. Open **SQL Editor**, paste the whole of [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
+3. In **Project Settings → API** copy the **Project URL** and the **service_role** secret key.
+   The secret key is used only on the server. Never put it in the front end or share it.
 
 ## Deploy (Vercel)
 
 1. Push this repo to GitHub.
 2. On Vercel choose **Add New → Project** and import the repo. Keep the default settings:
    `vercel.json` already sets the output folder (`public/`) and the Mumbai region (`bom1`).
-3. Deploy. Every push to `main` redeploys automatically.
-4. Check the server side at `/api/health`.
+3. Under **Settings → Environment Variables** add:
+
+   | Name | Value |
+   |---|---|
+   | `SUPABASE_URL` | from Supabase |
+   | `SUPABASE_SERVICE_ROLE_KEY` | from Supabase (secret) |
+   | `ADMIN_PASSWORD` | a long password, for the admin page |
+   | `SESSION_SECRET` | 32+ random characters (`openssl rand -hex 32`) |
+
+4. Deploy. Every push to `main` redeploys automatically.
+5. Check the server side at `/api/health`.
+
+On Vercel production the game refuses to run without Supabase, so scores are never silently lost.
+
+## How the server keeps it fair
+
+The server runs every round (`lib/engine.js`):
+- It deals the molecules and keeps the 90-second clock. The clock stops during each celebration.
+- MIX sends the atoms; the server checks them and works out the points (level, speed, combo,
+  TURBO, Pro hint ×½). The browser only shows what the server says.
+- The answers stay on the server (`lib/molecules.js`). In Pro clue mode the browser gets only the
+  clue, until Robo gives a hint (which halves the points) or the molecule is built.
+- The leaderboard only takes a finished round the server ran, once, within 15 minutes.
+- Robot-fast mixes, mixes after time is up, replayed actions, other websites and too many
+  rounds from one network are refused.
 
 Tip for the stall laptop: press **F** for full screen.
 
@@ -59,18 +94,19 @@ Tip for the stall laptop: press **F** for full screen.
 
 ## For grown-ups running the stall
 
-- **Clear the leaderboard** (e.g. each morning): hold the SkillX logo for 3 seconds on the start
-  screen or the leaderboard, then confirm.
-- The leaderboard is still saved in this browser only. Phase 2 moves it online (Supabase) so every device shares one board.
+- One shared leaderboard (Junior and Pro) on every device. Managing it (removing scores, clearing,
+  blocking names) moves to the admin page at `/admin` (coming in phase 3).
 - Idle screens return to the start screen by themselves (leaderboard after 30 s).
 - Sound starts after the first tap or key press (browsers require this).
 
 ## Change the game
 
-- **Add a molecule:** copy an entry in `public/js/data/molecules.js` and change it. `atoms` and `bonds`
+- **Add a molecule:** copy an entry in `lib/molecules.js` (server only) and change it. `atoms` and `bonds`
   draw the picture. `level` (1–4) sets when it appears and what it scores.
 - **Change what Robo says:** `public/js/data/robo-lines.js`.
-- **Round length, hint timing, points, turbo:** top of `public/js/game.js`. Level points: `NL.LEVEL_POINTS` in `public/js/data/molecules.js`.
+- **Round length, points, turbo, cheat limits:** top of `lib/engine.js` (the server decides).
+  Hint timing: top of `public/js/game.js`. Level points: `lib/molecules.js` (and the copy shown on
+  screen in `public/js/data/molecules.js`).
 
 ## Files
 
@@ -85,10 +121,13 @@ public/               the game (served as is, no build step)
   js/atoms.js         tap and drag (mouse + touch)
   js/reveal.js        the success celebration
   js/sound.js         sounds made in code (no audio files)
-  js/board.js         leaderboard
+  js/board.js         leaderboard (from the server)
+  js/api.js           talking to the server, with retries
   js/main.js          wiring, keyboard, idle timers
   assets/             logos and fonts
-api/                  Vercel serverless functions
+api/                  Vercel serverless functions (round/start, mix, next, skip, hint, end, save; leaderboard)
+lib/                  server code: engine.js (the rules), molecules.js (answers), store.js (Supabase), names.js
+supabase/schema.sql   database tables, paste into Supabase
 scripts/dev.mjs       local dev server
 tests/                Node tests (npm test)
 design/               blueprint and Phase 3 mockups (not deployed)

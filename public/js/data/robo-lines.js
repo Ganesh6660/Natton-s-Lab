@@ -28,7 +28,13 @@ NL.LINES = {
   praise: { 1: 'Great start, scientist!', 2: 'We make a great team!', 3: 'Super scientist duo!' },
   board: 'Great job, <b>{player}</b>! Play again? I\'m ready!',
   boardIdle: 'Who wants to build molecules with me?',
-  boardEmpty: 'Be the first scientist on the board!'
+  boardEmpty: 'Be the first scientist on the board!',
+  boardLoading: 'Fetching the leaderboard…',
+  net: 'Hmm, the lab Wi-Fi is wobbly… trying again!',
+  tooFast: 'Whoa, super speedy! Let\'s try that once more.',
+  lost: "Oops! I lost the connection to the lab. Let's try again!",
+  busy: 'Lots of scientists are playing right now! Try again in a minute.',
+  saveFail: "Hmm, I couldn't save that. Tap <b>Save</b> to try again!"
 };
 
 NL.pick = list => Array.isArray(list) ? list[Math.floor(Math.random() * list.length)] : list;

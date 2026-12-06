@@ -1,5 +1,5 @@
-/* Natton's Lab — wires everything together: screens, keyboard, idle timers, sound,
-   fullscreen and the hidden "clear leaderboard" hold. */
+/* Natton's Lab — wires everything together: screens, keyboard, idle timers, sound and fullscreen.
+   The leaderboard is managed from the admin page (/admin), not from the game. */
 (function () {
   const ui = NL.ui, game = NL.game, $ = ui.$;
   const IDLE_BACK = { meet: 60, end: 90, board: 30 };   // seconds before returning to the splash
@@ -11,36 +11,58 @@
 
   /* ---------- flow ---------- */
   function goSplash() { game.stop(); ui.show('splash'); }
-  function goMeet() { game.stop(); ui.show('meet'); }
+  function goMeet(line) {
+    game.stop();
+    $('meetBubble').innerHTML = line || NL.LINES.greet;
+    ui.show('meet');
+  }
   function startRound(m) {
     mode = m || mode;
     myEntry = null;
     ui.show('game');
-    game.start(mode, results => { lastResults = results; ui.show('end'); });
+    game.start(mode, results => { lastResults = results; ui.show('end'); },
+      err => goMeet(err && err.code === 'slow_down' ? NL.LINES.busy : NL.LINES.lost));
   }
   ui.onShow('end', () => {
     ui.renderEnd(lastResults);
     if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('nameInput').focus(), 2500);
   });
-  const showBoard = () => ui.renderBoard(boardMode, myEntry && myEntry.id, myEntry && myEntry.mode === boardMode ? myEntry.name : null);
+  /* show the copy we have straight away, then the fresh one from the server */
+  let boardAsk = 0;
+  function showBoard() {
+    const m = boardMode, ask = ++boardAsk, me = () => [myEntry && myEntry.id, myEntry && myEntry.mode === m ? myEntry.name : null];
+    ui.renderBoard(m, ...me(), !NL.board.top(1, m).length);
+    NL.board.refresh(m).then(() => { if (ask === boardAsk && ui.current === 'board') ui.renderBoard(m, ...me()); })
+      .catch(() => { if (ask === boardAsk && ui.current === 'board') ui.renderBoard(m, ...me()); });
+  }
   ui.onShow('board', () => { boardMode = mode; showBoard(); ui.renderBack(IDLE_BACK.board, IDLE_BACK.board); });
   document.querySelectorAll('#boardTabs [data-board]').forEach(b => b.addEventListener('click', () => { boardMode = b.dataset.board; showBoard(); }));
 
-  function saveScore(ev) {
+  /* the server saves the round it ran; only the name comes from here */
+  async function saveScore(ev) {
     ev && ev.preventDefault();
     if ($('saveBtn').disabled || !lastResults) return;
-    $('saveBtn').disabled = true;
     const r = lastResults;
-    myEntry = NL.board.add({ name: $('nameInput').value, points: r.points, molecules: r.molecules, stars: ui.starsFor(r.points),
-      misses: r.misses, hints: r.hints, bestStreak: r.bestStreak, mode: r.mode }).entry;
-    NL.sound.play('save');
     $('nameInput').blur();
+    if (r.points <= 0) { ui.show('board'); return; }          // nothing to save
+    $('saveBtn').disabled = true;
+    try {
+      const res = await NL.api.save(r.roundId, $('nameInput').value);
+      myEntry = res.entry;
+    } catch (e) {
+      if (e.code !== 'already_saved' && e.code !== 'too_late') {
+        $('saveBtn').disabled = false;
+        $('endBubble').innerHTML = NL.LINES.saveFail;
+        return;
+      }
+    }
+    NL.sound.play('save');
     ui.show('board');
   }
 
   /* ---------- buttons ---------- */
-  $('startBtn').addEventListener('click', goMeet);
-  $('scr-splash').addEventListener('pointerup', ev => { if (!ev.target.closest('[data-admin]') && !ev.target.closest('button')) goMeet(); });
+  $('startBtn').addEventListener('click', () => goMeet());
+  $('scr-splash').addEventListener('pointerup', ev => { if (!ev.target.closest('button')) goMeet(); });
   document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => startRound(b.dataset.mode)));
   $('mixBtn').addEventListener('click', () => game.mix());
   $('undoBtn').addEventListener('click', () => game.undo());
@@ -48,8 +70,8 @@
   $('reveal').addEventListener('click', () => game.next());
   $('nameForm').addEventListener('submit', saveScore);
   $('nameInput').addEventListener('input', e => { $('nameLen').textContent = e.target.value.length + '/12'; });
-  $('againBtn').addEventListener('click', goMeet);
-  $('boardAgainBtn').addEventListener('click', goMeet);
+  $('againBtn').addEventListener('click', () => goMeet());
+  $('boardAgainBtn').addEventListener('click', () => goMeet());
   document.querySelectorAll('.mute-btn').forEach(b => b.addEventListener('click', () => NL.sound.toggle()));
   $('fsBtn').addEventListener('click', toggleFullscreen);
 
@@ -67,7 +89,6 @@
   document.addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const k = ev.key, typing = ev.target.tagName === 'INPUT';
-    if (!$('adminDialog').hidden) { if (k === 'Escape') closeAdmin(); return; }
     if (typing) return;                                    // let the name box receive letters (Enter submits the form)
     if (k === 'f' || k === 'F') { toggleFullscreen(); return; }
     if ((k === 'm' || k === 'M') && ui.current !== 'splash') { NL.sound.toggle(); return; }
@@ -112,27 +133,11 @@
   /* ---------- attract mode: idle screens drift back to the splash ---------- */
   setInterval(() => {
     const limit = IDLE_BACK[ui.current];
-    if (!limit || !$('adminDialog').hidden) return;
+    if (!limit) return;
     const left = limit - (Date.now() - lastAction) / 1000;
     if (ui.current === 'board') ui.renderBack(left, limit);
     if (left <= 0) goSplash();
   }, 500);
 
-  /* ---------- grown-ups: hold the logo for 3 s to clear the leaderboard ---------- */
-  let holdTimer = 0;
-  document.querySelectorAll('[data-admin]').forEach(el => {
-    el.addEventListener('pointerdown', ev => { ev.stopPropagation(); holdTimer = setTimeout(openAdmin, 3000); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, ev => { ev.stopPropagation(); clearTimeout(holdTimer); }));
-    el.addEventListener('contextmenu', ev => ev.preventDefault());
-  });
-  function openAdmin() { $('adminDialog').hidden = false; $('adminNo').focus(); }
-  function closeAdmin() { $('adminDialog').hidden = true; }
-  $('adminNo').addEventListener('click', closeAdmin);
-  $('adminYes').addEventListener('click', () => {
-    NL.board.clear(); myEntry = null; closeAdmin();
-    if (ui.current === 'board') showBoard();
-  });
-
-  /* pause the clock while the tab is hidden (game.js checks document.hidden) */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) lastAction = Date.now(); });
 })();

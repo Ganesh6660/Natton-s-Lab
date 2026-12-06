@@ -1,18 +1,11 @@
-/* Checks the molecule data: every recipe matches its drawing, bonds are valid,
+/* Checks the molecule data (lib/molecules.js, server only): every recipe matches its drawing, bonds are valid,
    icons exist, and each level has enough molecules for a round. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import vm from "node:vm";
 
-const load = (...files) => {
-  const ctx = { window: {} };
-  ctx.window.window = ctx.window;
-  vm.createContext(ctx.window);
-  for (const f of files) vm.runInContext(readFileSync(new URL(`../public/js/${f}`, import.meta.url), "utf8"), ctx.window);
-  return ctx.window.NL;
-};
-const NL = load("data/molecules.js");
+import * as data from "../lib/molecules.js";
+const NL = { ATOMS: data.ELEMENTS.map(e => ({ e })), MOLECULES: data.MOLECULES, LEVEL_POINTS: data.LEVEL_POINTS };
 
 test("ids are unique and every molecule has the fields the game needs", () => {
   const ids = NL.MOLECULES.map(m => m.id);
@@ -28,7 +21,7 @@ test("each recipe matches the atoms in its drawing", () => {
   for (const m of NL.MOLECULES) {
     const drawn = {};
     for (const [e] of m.atoms) { assert.ok(elements.has(e), `${m.id}: unknown element ${e}`); drawn[e] = (drawn[e] || 0) + 1; }
-    assert.deepEqual(drawn, JSON.parse(JSON.stringify(m.recipe)), m.id);
+    assert.deepEqual(drawn, m.recipe, m.id);
     assert.ok(m.atoms.length <= 8, `${m.id} needs more than the flask holds`);
   }
 });
@@ -51,4 +44,10 @@ test("every icon exists in the artwork", () => {
   const src = readFileSync(new URL("../public/js/art.js", import.meta.url), "utf8");
   const names = new Set([...src.matchAll(/^\s{4}([a-z]+):\s*`/gm)].map(x => x[1]));
   for (const m of NL.MOLECULES) assert.ok(names.has(m.icon), `${m.id}: icon ${m.icon} is not drawn in art.js`);
+});
+
+test("the browser's copy has no answers in it", () => {
+  const src = readFileSync(new URL("../public/js/data/molecules.js", import.meta.url), "utf8");
+  for (const m of data.MOLECULES) assert.ok(!src.includes(m.mission), `public/js/data/molecules.js contains the clue for ${m.id}`);
+  assert.equal(data.LEVEL_POINTS[4], 500);
 });
