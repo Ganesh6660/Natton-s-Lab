@@ -17,6 +17,7 @@ NL.ui = (function () {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + name));
     document.body.classList.toggle('in-game', name === 'game');
     document.body.classList.toggle('on-splash', name === 'splash');
+    document.body.classList.toggle('on-board', name === 'board');
     current = name;
     if (hooks[name]) hooks[name]();
   }

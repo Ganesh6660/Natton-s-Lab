@@ -22,6 +22,9 @@
 
 <!-- sound + fullscreen (hidden during the game, which has its own sound button) -->
 <div class="corner">
+  <button class="icon-btn board-btn" id="boardBtn" type="button" aria-label="Leaderboard (L)" title="Leaderboard (L)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFC93C"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4M17 6h2.5a2.5 2.5 0 0 1-2.6 4M12 14v3M8 20h8M9.5 17h5"/></svg>
+  </button>
   <button class="icon-btn home-btn" id="homeBtn" type="button" aria-label="Home (start screen)" title="Home">
     <svg viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h4.5v-5h3v5H18V10" fill="#FFC93C"/></svg>
   </button>
@@ -86,6 +89,7 @@
         <button class="mode easy" type="button" data-mode="junior"><span class="ico"><span class="r"><span class="ball H">H</span><span class="ball H">H</span><span class="ball O">O</span></span></span><span><span class="big">Junior</span><span class="sub" style="display:block">Class 1–5 · Robo shows the recipe</span></span><kbd>J</kbd></button>
         <button class="mode chal" type="button" data-mode="pro"><span class="ico">?</span><span><span class="big">Pro</span><span class="sub" style="display:block">Class 6–12 · Clues only, boss molecules</span></span><kbd>P</kbd></button>
       </div>
+      <button class="seeboard" id="meetBoardBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#FFC93C"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4M17 6h2.5a2.5 2.5 0 0 1-2.6 4M12 14v3M8 20h8M9.5 17h5"/></svg>See the leaderboard</button>
     </section>
   </div>
 </section>

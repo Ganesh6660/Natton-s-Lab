@@ -39,6 +39,10 @@
   $('quitYes').addEventListener('click', goSplash);
   /* Home: the house button (and the logo) go back to the start screen from anywhere */
   $('homeBtn').addEventListener('click', goSplash);
+  /* the leaderboard, any time from the start screen, Meet Robo or a round's end */
+  function openBoard() { myEntry = null; ui.show('board'); }
+  $('boardBtn').addEventListener('click', openBoard);
+  $('meetBoardBtn').addEventListener('click', openBoard);
   $('meetLogo').addEventListener('click', goSplash);
 
   ui.onShow('end', () => {
@@ -112,9 +116,11 @@
     if ((k === 'm' || k === 'M') && ui.current !== 'splash') { NL.sound.toggle(); return; }
     switch (ui.current) {
       case 'splash':
+        if (k === 'l' || k === 'L') { openBoard(); break; }
         if (k !== 'Tab' && k !== 'Shift') { ev.preventDefault(); goMeet(); }
         break;
       case 'meet':
+        if (k === 'l' || k === 'L') openBoard();
         if ('jJeE1'.includes(k)) startRound('junior');
         if ('pPcC2'.includes(k)) startRound('pro');
         if (k === 'Escape') goSplash();

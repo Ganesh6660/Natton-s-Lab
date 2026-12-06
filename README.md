@@ -21,6 +21,7 @@ Supabase (Postgres).
 5. After each molecule, Robo celebrates and shows a fun fact for 5 seconds (the clock stops). Tap to go on sooner.
 6. **Home:** the house button at the top right (or Esc, or the logo) goes back to the start screen from any page.
    In a round it asks first; points from a round you leave aren't saved.
+7. **Leaderboard:** the trophy button at the top right, or **See the leaderboard** on the Meet Robo screen, or L.
 
 ### Points
 
@@ -40,6 +41,7 @@ Supabase (Postgres).
 | Backspace | Take out the last atom |
 | S | Skip mission |
 | Esc | Home (start screen); in a round it asks first |
+| L | Leaderboard (on the start and Meet Robo screens) |
 | M | Sound on/off |
 | F | Full screen |
 | J / P | Junior / Pro (on the Meet Robo screen) |

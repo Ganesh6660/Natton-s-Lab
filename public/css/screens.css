@@ -68,6 +68,8 @@
 #scr-meet .clock{display:flex;align-items:center;gap:12px;font:700 clamp(18px,2.6vh,22px)/1.2 "Baloo 2"}
 #scr-meet .clock svg{width:40px;height:40px;flex:none}
 #scr-meet .modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#scr-meet .seeboard{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--line);font:800 18px/1 "Baloo 2",sans-serif;color:var(--navy)}
+#scr-meet .seeboard svg{width:24px;height:24px}
 #scr-meet .mode{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;text-align:left;padding:2vh 20px;border-radius:26px;color:#fff;min-height:110px;transition:transform .12s;position:relative}
 #scr-meet .mode:hover{transform:translateY(-3px)}
 #scr-meet .mode.easy{background:var(--grn);box-shadow:0 8px 0 #3A9A2C}
