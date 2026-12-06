@@ -24,6 +24,7 @@ stops). That is fine for trying things out. To use the real database locally, co
 
 1. Create a Supabase project (region: Mumbai, close to the Vercel server).
 2. Open **SQL Editor**, paste the whole of [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
+   It is safe to run again after an update: it only adds what is missing.
 3. In **Project Settings → API** copy the **Project URL** and the **service_role** secret key.
    The secret key is used only on the server. Never put it in the front end or share it.
 
@@ -38,7 +39,7 @@ stops). That is fine for trying things out. To use the real database locally, co
    |---|---|
    | `SUPABASE_URL` | from Supabase |
    | `SUPABASE_SERVICE_ROLE_KEY` | from Supabase (secret) |
-   | `ADMIN_PASSWORD` | a long password, for the admin page |
+   | `ADMIN_PASSWORD` | a long password (12+ characters), for the admin page |
    | `SESSION_SECRET` | 32+ random characters (`openssl rand -hex 32`) |
 
 4. Deploy. Every push to `main` redeploys automatically.
@@ -94,8 +95,22 @@ Tip for the stall laptop: press **F** for full screen.
 
 ## For grown-ups running the stall
 
-- One shared leaderboard (Junior and Pro) on every device. Managing it (removing scores, clearing,
-  blocking names) moves to the admin page at `/admin` (coming in phase 3).
+- One shared leaderboard (Junior and Pro) on every device, managed from the admin page.
+
+## Admin page
+
+Go to **`/admin`** (it isn't linked anywhere) and sign in with `ADMIN_PASSWORD`. You stay signed
+in for 8 hours. After 10 wrong passwords from one network, sign-in pauses for 15 minutes.
+
+- **Stats:** games today, in the last 7 days and all time (Junior and Pro), average and best
+  points, scores saved, and games per day for the last 14 days (India time).
+- **Molecules:** for each molecule, how often it came up, how often kids built it, skipped it or
+  ran out of time, the average build time, wrong mixes and hints. Hardest first.
+- **Leaderboards:** Junior and Pro, top 100. Select scores and **Remove** them, **Block** a name
+  (removes its scores; anyone who uses it again shows as "Scientist"), **Export CSV**, or
+  **Reset board** (type RESET to confirm), e.g. at the start of each exhibition day.
+- **Blocked names:** add or unblock names. Rude English words and common Hindi slang are blocked
+  automatically; add more in `EXTRA_ANYWHERE` / `EXTRA_WORDS` in [`lib/names.js`](lib/names.js).
 - Idle screens return to the start screen by themselves (leaderboard after 30 s).
 - Sound starts after the first tap or key press (browsers require this).
 
@@ -125,8 +140,11 @@ public/               the game (served as is, no build step)
   js/api.js           talking to the server, with retries
   js/main.js          wiring, keyboard, idle timers
   assets/             logos and fonts
-api/                  Vercel serverless functions: round/[action].js (start, mix, next, skip, hint, end, save), leaderboard
-lib/                  server code: engine.js (the rules), molecules.js (answers), store.js (Supabase), names.js
+api/                  Vercel serverless functions: round/[action].js (start, mix, next, skip, hint, end, save),
+                      admin/[action].js (sign in, stats, boards), leaderboard
+public/admin.html     the admin page (with css/admin.css, js/admin.js)
+lib/                  server code: engine.js (the rules), molecules.js (answers), store.js (Supabase),
+                      names.js (name filter), admin-auth.js (admin sign-in)
 supabase/schema.sql   database tables, paste into Supabase
 scripts/dev.mjs       local dev server
 tests/                Node tests (npm test)

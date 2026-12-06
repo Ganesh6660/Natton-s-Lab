@@ -1,0 +1,122 @@
+/* Natton's Lab — admin page. Same fonts and palette as the game, calm and dense. */
+@font-face{font-family:"Baloo 2";src:url(../assets/fonts/baloo2-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Nunito";src:url(../assets/fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+
+:root{
+  --navy:#16295E;--blue:#2F6FD6;--blue-d:#2459B4;--sky:#EEF5FF;--line:#DCE6F3;--grid:#E8EEF6;
+  --soft:#5A6B92;--ink:#16295E;--yel:#FFC93C;--red:#D6362F;--red-l:#FDECEB;--grn:#2E9E43;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sky)}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+h1{font-size:30px}h2{font-size:24px}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+
+/* header */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.top-in{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Baloo 2";font-size:20px}
+.brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+.brand span{opacity:.85}.brand b{opacity:1;font-weight:700}
+.nav{display:flex;gap:4px;flex:1}
+.nav a{color:#fff;opacity:.8;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:8px}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+@media (max-width:760px){.nav{display:none}.top-in{justify-content:space-between}}
+
+/* buttons and inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:800 15px/1 Nunito;color:#fff;background:var(--blue);border:0;border-radius:10px;padding:12px 18px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn:hover{background:var(--blue-d)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.small{padding:8px 14px;font-size:14px;min-height:38px}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{background:#F6F9FE}
+.top .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn.danger{background:var(--red)}.btn.danger:hover{background:#B82C26}
+.btn.danger-text{color:var(--red)}
+input{font:inherit;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;min-height:42px}
+label{font-weight:700;display:block;margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* layout */
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(22,41,94,.06)}
+.section{padding:28px 0 8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section > p{margin:10px 0 0;font-size:14px}
+.scroll{overflow-x:auto}
+
+/* sign in */
+.login{max-width:420px;margin:60px auto;padding:30px}
+.login p{margin:8px 0 20px}
+.login input{width:100%;margin-bottom:14px}
+.login .btn{width:100%}
+.msg{color:var(--red);font-weight:700;min-height:1.5em;margin:10px 0 0!important}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;margin-bottom:14px}
+.tile{padding:14px 16px}
+.tile .k{font-size:13px;font-weight:700;color:var(--soft);margin:0}
+.tile .v{font:800 30px/1.1 "Baloo 2";margin:4px 0 0}
+.tile .s{font-size:13px;color:var(--soft);margin:2px 0 0}
+
+/* chart (single series: one hue, no legend; title names it) */
+.chart{margin:0;padding:16px 18px}
+.chart figcaption{margin-bottom:8px}
+.plot{position:relative}
+.plot svg{display:block;overflow:visible}
+.plot .grid{stroke:var(--grid);stroke-width:1}
+.plot .axis{fill:var(--soft);font:600 11px Nunito}
+.plot .bar{fill:var(--blue)}
+.plot .hit{fill:transparent;cursor:default}
+.plot .bar,.plot .val,.plot .axis,.plot .grid{pointer-events:none}
+.plot .hit:hover + .bar,.plot .bar.on{fill:var(--blue-d)}
+.plot .val{fill:var(--ink);font:800 11px Nunito}
+.tip{position:absolute;top:0;transform:translate(-50%,-100%);background:var(--navy);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap}
+.tableview{margin-top:8px}
+.tableview summary{cursor:pointer;font-size:14px}
+.tableview .table{margin-top:8px;max-width:320px}
+
+/* tables */
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);text-align:left;font-weight:800;padding:10px 12px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.table td{padding:9px 12px;border-bottom:1px solid var(--grid);vertical-align:middle}
+.table tr:last-child td{border-bottom:0}
+.table .num{text-align:right;font-variant-numeric:tabular-nums}
+.table .empty{color:var(--soft);text-align:center;padding:26px}
+.table input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--blue)}
+.table tr.sel td{background:#F2F7FF}
+.mol b{display:block}.mol small{color:var(--soft)}
+.lvl{display:inline-block;white-space:nowrap;font:800 11px/1 Nunito;padding:4px 7px;border-radius:999px;background:#EEF2F8;color:var(--soft)}
+.lvl.boss{background:#FFE8D6;color:#A6500F}
+.meter{display:flex;align-items:center;gap:8px;min-width:130px}
+.meter span{flex:0 0 72px;height:8px;border-radius:4px;background:var(--grid);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.meter b{font-variant-numeric:tabular-nums}
+
+/* leaderboard tools */
+.seg{display:inline-flex;background:#fff;border-radius:10px;padding:3px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button{font:800 14px/1 Nunito;color:var(--soft);background:none;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.toolbar .grow{flex:1}
+.resetbox{padding:16px 18px;margin-bottom:10px;background:var(--red-l);box-shadow:inset 0 0 0 1.5px #F4C3C0}
+.resetbox p{margin:0 0 12px}
+.linkbtn{background:none;border:0;color:var(--red);font:800 13px Nunito;cursor:pointer;padding:6px 4px}
+.linkbtn:hover{text-decoration:underline}
+
+/* blocked names */
+#blockForm{margin-bottom:12px}
+.chips{list-style:none;margin:0;padding:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:flex;align-items:center;gap:6px;background:#F2F5FA;border-radius:999px;padding:4px 6px 4px 14px;font-weight:700}
+.chips li button{border:0;background:#fff;color:var(--soft);border-radius:999px;font:800 12px Nunito;padding:6px 10px;cursor:pointer}
+.chips li button:hover{color:var(--red)}
+.chips .none{background:none;color:var(--soft);font-weight:600;padding:4px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:10}
+.toast.bad{background:var(--red)}
+main{padding-bottom:60px}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Natton's Lab · Admin</title>
+<link rel="icon" href="assets/brand/skillx-x-icon.jpg">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" title="Open the game"><img src="assets/brand/skillx-x-icon.jpg" alt=""><span><b>Natton's Lab</b> Admin</span></a>
+    <nav class="nav" id="nav" hidden aria-label="Sections">
+      <a href="#stats">Stats</a><a href="#molecules">Molecules</a><a href="#boards">Leaderboards</a><a href="#blocked">Blocked names</a>
+    </nav>
+    <button class="btn small ghost" id="logoutBtn" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- sign in -->
+  <section class="card login" id="login" hidden aria-labelledby="loginTitle">
+    <h1 id="loginTitle">Admin sign in</h1>
+    <p class="muted">For the people running Natton's Lab. Enter the admin password.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required maxlength="200">
+      <button class="btn" type="submit" id="loginBtn">Sign in</button>
+      <p class="msg" id="loginMsg" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <!-- stats -->
+    <section id="stats" class="section" aria-labelledby="statsTitle">
+      <div class="section-head"><h2 id="statsTitle">Stats</h2><button class="btn small ghost" type="button" id="refreshBtn">Refresh</button></div>
+      <div class="tiles" id="tiles"></div>
+      <figure class="card chart" id="chart">
+        <figcaption><b>Games per day</b> <span class="muted" id="chartSub"></span></figcaption>
+        <div class="plot" id="plot"></div>
+        <details class="tableview"><summary class="muted">Show as table</summary><table class="table" id="dayTable"></table></details>
+      </figure>
+    </section>
+
+    <!-- molecules -->
+    <section id="molecules" class="section" aria-labelledby="molTitle">
+      <div class="section-head">
+        <h2 id="molTitle">Molecules</h2>
+        <div class="seg" role="group" aria-label="Mode" id="molMode">
+          <button type="button" data-mode="all" aria-pressed="true">All</button><button type="button" data-mode="junior" aria-pressed="false">Junior</button><button type="button" data-mode="pro" aria-pressed="false">Pro</button>
+        </div>
+      </div>
+      <p class="muted">Hardest first: the lowest share built when it came up. Skipped and unfinished molecules count as not built.</p>
+      <div class="card scroll"><table class="table" id="molTable"></table></div>
+    </section>
+
+    <!-- leaderboards -->
+    <section id="boards" class="section" aria-labelledby="boardTitle">
+      <div class="section-head">
+        <h2 id="boardTitle">Leaderboards</h2>
+        <div class="seg" role="group" aria-label="Board" id="boardMode">
+          <button type="button" data-mode="junior" aria-pressed="true">Junior</button><button type="button" data-mode="pro" aria-pressed="false">Pro</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn small danger" type="button" id="removeBtn" disabled>Remove selected</button>
+        <span class="muted" id="selCount"></span>
+        <span class="grow"></span>
+        <a class="btn small ghost" id="exportBtn" href="#" download>Export CSV</a>
+        <button class="btn small ghost danger-text" type="button" id="resetOpen">Reset board…</button>
+      </div>
+      <div class="card resetbox" id="resetBox" hidden>
+        <p><b>Empty the <span id="resetName">Junior</span> board?</b> Every score on it is removed. This can't be undone. Export a CSV first if you want a copy.</p>
+        <label for="resetText">Type <b>RESET</b> to confirm</label>
+        <div class="row"><input id="resetText" autocomplete="off" maxlength="10"><button class="btn small danger" type="button" id="resetBtn" disabled>Empty the board</button><button class="btn small ghost" type="button" id="resetCancel">Cancel</button></div>
+      </div>
+      <div class="card scroll"><table class="table" id="scoreTable"></table></div>
+      <p class="muted">Showing the top 100. <b>Block</b> removes that name's scores and turns the name into "Scientist" if anyone uses it again (look-alikes such as "L.u c-ky" for "lucky" too).</p>
+    </section>
+
+    <!-- blocked names -->
+    <section id="blocked" class="section" aria-labelledby="blockTitle">
+      <div class="section-head"><h2 id="blockTitle">Blocked names</h2></div>
+      <form class="row" id="blockForm" autocomplete="off">
+        <label class="sr" for="blockInput">Name to block</label>
+        <input id="blockInput" maxlength="12" placeholder="Name to block">
+        <button class="btn small" type="submit">Block name</button>
+      </form>
+      <div class="card"><ul class="chips" id="blockList"></ul></div>
+      <p class="muted">Rude words in English and common Hindi slang are already blocked automatically.</p>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/admin.js"></script>
+</body>
+</html>

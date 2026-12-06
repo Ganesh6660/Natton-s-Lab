@@ -55,3 +55,75 @@ revoke all on public.rounds, public.scores, public.blocked_names from anon, auth
 grant usage on schema public to service_role;
 grant select, insert, update, delete on public.rounds, public.scores, public.blocked_names to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- ---------- admin page (phase 3) ----------
+
+-- Admin sign-in attempts, to slow down password guessing (10 wrong tries per 15 minutes per network).
+create table if not exists public.admin_logins (
+  id         bigint generated always as identity primary key,
+  ip_hash    text not null,
+  ok         boolean not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists admin_logins_ip_created_idx on public.admin_logins (ip_hash, created_at);
+alter table public.admin_logins enable row level security;
+revoke all on public.admin_logins from anon, authenticated;
+grant select, insert, delete on public.admin_logins to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
+-- Dashboard numbers: games today / this week / all time (days in India time), per mode,
+-- average and best points, scores saved, and games per day for the last 14 days.
+create or replace function public.admin_stats()
+returns json
+language sql
+stable
+set search_path = public
+as $$
+  with t as (select (now() at time zone 'Asia/Kolkata')::date as d),
+  r as (
+    select mode, points, (created_at at time zone 'Asia/Kolkata')::date as day
+    from public.rounds where status = 'over'
+  )
+  select json_build_object(
+    'gamesToday', count(r.day) filter (where r.day = t.d),
+    'gamesWeek',  count(r.day) filter (where r.day > t.d - 7),
+    'gamesAll',   count(r.day),
+    'junior',     count(r.day) filter (where r.mode = 'junior'),
+    'pro',        count(r.day) filter (where r.mode = 'pro'),
+    'avgPoints',  coalesce(round(avg(r.points)), 0),
+    'bestJunior', coalesce(max(r.points) filter (where r.mode = 'junior'), 0),
+    'bestPro',    coalesce(max(r.points) filter (where r.mode = 'pro'), 0),
+    'saved',      (select count(*) from public.scores),
+    'perDay', (
+      select json_agg(json_build_object('day', g.day, 'games', (select count(*) from r r2 where r2.day = g.day)) order by g.day)
+      from (select (t.d - k) as day from generate_series(0, 13) k) g
+    )
+  )
+  from t left join r on true
+  group by t.d;
+$$;
+
+-- Per molecule and mode: how often it came up, was built, skipped or left unfinished,
+-- the average build time, wrong mixes and hints. Read from each finished round's log.
+create or replace function public.molecule_stats()
+returns table (mode text, id text, shown bigint, built bigint, skipped bigint, unfinished bigint, avg_ms integer, wrong bigint, hinted bigint)
+language sql
+stable
+set search_path = public
+as $$
+  select r.mode, e->>'id',
+         count(*),
+         count(*) filter (where e->>'r' = 'b'),
+         count(*) filter (where e->>'r' = 's'),
+         count(*) filter (where e->>'r' = 'u'),
+         round(avg((e->>'ms')::int) filter (where e->>'r' = 'b'))::int,
+         coalesce(sum((e->>'w')::int), 0),
+         count(*) filter (where (e->>'h')::int > 0)
+  from public.rounds r
+  cross join lateral jsonb_array_elements(r.state->'log') e
+  where r.status = 'over'
+  group by r.mode, e->>'id';
+$$;
+
+revoke all on function public.admin_stats(), public.molecule_stats() from public, anon, authenticated;
+grant execute on function public.admin_stats(), public.molecule_stats() to service_role;
