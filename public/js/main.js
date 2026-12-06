@@ -12,6 +12,7 @@
   /* ---------- flow ---------- */
   function goSplash() { game.stop(); ui.show('splash'); }
   function goMeet(line) {
+    closeQuit();
     game.stop();
     $('meetBubble').innerHTML = line || NL.LINES.greet;
     ui.show('meet');
@@ -19,10 +20,23 @@
   function startRound(m) {
     mode = m || mode;
     myEntry = null;
+    closeQuit();
     ui.show('game');
-    game.start(mode, results => { lastResults = results; ui.show('end'); },
+    game.start(mode, results => { closeQuit(); lastResults = results; ui.show('end'); },
       err => goMeet(err && err.code === 'slow_down' ? NL.LINES.busy : NL.LINES.lost));
   }
+  /* quit in the middle of a round: ask first (the clock keeps running, so it can't be used as a pause) */
+  const quitOpen = () => !$('quitBox').hidden;
+  function askQuit() {
+    if (ui.current !== 'game') return;
+    $('quitBox').hidden = false;
+    $('quitNo').focus();
+  }
+  function closeQuit() { $('quitBox').hidden = true; }
+  $('quitBtn').addEventListener('click', askQuit);
+  $('quitNo').addEventListener('click', closeQuit);
+  $('quitYes').addEventListener('click', () => goMeet());
+
   ui.onShow('end', () => {
     ui.renderEnd(lastResults);
     if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('nameInput').focus(), 2500);
@@ -102,6 +116,8 @@
         if (k === 'Escape') goSplash();
         break;
       case 'game':
+        if (quitOpen()) { if (k === 'Escape') closeQuit(); break; }        // Enter / Space press the focused button
+        if (k === 'Escape') { askQuit(); break; }
         if (ATOM_KEYS[k]) { game.add(ATOM_KEYS[k]); flashKey(ATOM_KEYS[k]); break; }   // also skips the celebration
         if (game.inReveal) { if (k !== 'Tab') { ev.preventDefault(); game.next(); } break; }
         else if (k === ' ' || k === 'Enter') { ev.preventDefault(); game.mix(); }

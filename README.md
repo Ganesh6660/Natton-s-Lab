@@ -18,6 +18,8 @@ Supabase (Postgres).
      Asking Robo for a hint halves that molecule's points. Boss molecules (level 4) are worth 500.
 3. Tap or drag atoms into the flask (it holds 8), then press **MIX!**
 4. Score as many points as you can in 90 seconds, then put your name on the board.
+5. After each molecule, Robo celebrates and shows a fun fact for 5 seconds (the clock stops). Tap to go on sooner.
+6. To leave in the middle of a round, press the **✕** button at the top (or Esc). Points from a round you quit aren't saved.
 
 ### Points
 
@@ -36,6 +38,7 @@ Supabase (Postgres).
 | Space / Enter | MIX |
 | Backspace | Take out the last atom |
 | S | Skip mission |
+| Esc | Quit the round (asks first) |
 | M | Sound on/off |
 | F | Full screen |
 | J / P | Junior / Pro (on the Meet Robo screen) |
