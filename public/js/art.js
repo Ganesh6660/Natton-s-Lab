@@ -30,8 +30,13 @@ window.NL = window.NL || {};
     if (m === 'hint') return { eyes: `<circle cx="47" cy="46" r="7" fill="${CYAN}"/><circle cx="49.5" cy="43.5" r="2.2" fill="#fff"/><path d="M66 47q7-8 14 0" fill="none" stroke="${CYAN}" stroke-width="4.5" stroke-linecap="round"/>`, mouth: `<path d="M52 57q8 8 16 0" fill="none" stroke="${CYAN}" stroke-width="4" stroke-linecap="round"/>` };
     return { eyes: `<circle cx="47" cy="46" r="7.5" fill="${CYAN}"/><circle cx="73" cy="46" r="7.5" fill="${CYAN}"/><circle cx="49.6" cy="43.4" r="2.4" fill="#fff"/><circle cx="75.6" cy="43.4" r="2.4" fill="#fff"/>`, mouth: `<path d="M51 57q9 9 18 0" fill="none" stroke="${CYAN}" stroke-width="4" stroke-linecap="round"/>` };
   }
+  /* Santa hat, at Christmas (see season.js); it hangs over the right side of Robo's head */
+  const HAT = `<g class="r-hat"><path d="M24 24C30 2 70-4 96 6C108 11 114 22 111 36L100 34C98 26 92 22 88 24Z" fill="#E8384F" stroke="${NAVY}" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M34 12C50 4 72 4 88 10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>
+<rect x="14" y="16" width="92" height="14" rx="7" fill="#fff" stroke="${NAVY}" stroke-width="2.6"/>
+<circle cx="108" cy="38" r="7" fill="#fff" stroke="${NAVY}" stroke-width="2.6"/></g>`;
   function robo(m) {
-    const [l, r] = ARMS[m] || ARMS.happy, f = face(m);
+    const [l, r] = ARMS[m] || ARMS.happy, f = face(m), xmas = NL.season === 'christmas';
     const drop = m === 'oops' ? `<path class="r-drop" d="M106 24q6 9 0 13q-6-4 0-13z" fill="#9BE8F7" stroke="${NAVY}" stroke-width="1.6"/>` : '';
     return `<svg viewBox="0 0 120 142" role="img" aria-label="Robo">
 <ellipse cx="60" cy="136" rx="32" ry="5" fill="${NAVY}" opacity=".16"/>
@@ -42,13 +47,13 @@ window.NL = window.NL || {};
 <rect x="34" y="80" width="52" height="42" rx="18" fill="${CYAN}" stroke="${NAVY}" stroke-width="3"/>
 <path d="M40 93q4-8 12-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
 <circle cx="60" cy="101" r="8.5" fill="#fff" stroke="${NAVY}" stroke-width="2"/><circle cx="60" cy="101" r="3.2" fill="#FF8A2A"/>
-<line x1="60" y1="18" x2="60" y2="8" stroke="${NAVY}" stroke-width="3"/>
-<circle class="r-ant" cx="60" cy="6" r="6" fill="#FFC93C" stroke="${NAVY}" stroke-width="2"/>
+${xmas ? '' : `<line x1="60" y1="18" x2="60" y2="8" stroke="${NAVY}" stroke-width="3"/>
+<circle class="r-ant" cx="60" cy="6" r="6" fill="#FFC93C" stroke="${NAVY}" stroke-width="2"/>`}
 <rect x="16" y="18" width="88" height="64" rx="28" fill="#fff" stroke="${NAVY}" stroke-width="3"/>
 <path d="M26 34q4-10 16-12" fill="none" stroke="#E3F8FC" stroke-width="3" stroke-linecap="round"/>
 <rect x="26" y="28" width="68" height="44" rx="18" fill="${NAVY}"/>
 <g class="r-eyes">${f.eyes}</g>${f.mouth}
-<circle cx="33" cy="61" r="3.6" fill="#FF8A2A" opacity=".75"/><circle cx="87" cy="61" r="3.6" fill="#FF8A2A" opacity=".75"/>${drop}
+<circle cx="33" cy="61" r="3.6" fill="#FF8A2A" opacity=".75"/><circle cx="87" cy="61" r="3.6" fill="#FF8A2A" opacity=".75"/>${drop}${xmas ? HAT : ''}
 </g></svg>`;
   }
 
@@ -137,7 +142,8 @@ window.NL = window.NL || {};
 
   /* ---------- confetti ---------- */
   function confetti(el, n) {
-    const cols = ['#FF8A2A', '#5CC94B', '#FFC93C', '#1EC8E8', '#2F6FD6', '#FF6FA8'];
+    const cols = NL.season === 'christmas' ? ['#E8384F', '#2E9E5B', '#FFC93C', '#FFFFFF', '#E8384F', '#5CC94B']
+      : ['#FF8A2A', '#5CC94B', '#FFC93C', '#1EC8E8', '#2F6FD6', '#FF6FA8'];
     let h = '';
     for (let i = 0; i < n; i++) {
       const r = Math.random, w = 8 + r() * 8, round = r() > .7;

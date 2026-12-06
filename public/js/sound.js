@@ -54,8 +54,23 @@ NL.sound = (function () {
     boss: () => { tone(196, 0, 0.25, 'sawtooth', 0.08); tone(147, 0.22, 0.4, 'sawtooth', 0.08); }
   };
 
-  /* gentle looping background tune (pentatonic, very quiet) */
-  const TUNE = [0, 4, 7, 9, 7, 4, 2, 4, 0, 4, 7, 12, 9, 7, 4, 2];
+  /* ---------- Christmas: sleigh bells on the happy sounds, and a jolly tune ---------- */
+  const XMAS = NL.season === 'christmas';
+  function bells(at, n, vol, out) {
+    for (let i = 0; i < (n || 6); i++) {
+      const f = 2600 + Math.random() * 2200;
+      tone(f, (at || 0) + i * 0.035 + Math.random() * 0.01, 0.09, 'sine', vol || 0.07, 0, out);
+      tone(f * 1.47, (at || 0) + i * 0.035, 0.06, 'triangle', (vol || 0.07) * 0.5, 0, out);
+    }
+  }
+  if (XMAS) {
+    const add = (name, at, n, vol) => { const base = SFX[name]; SFX[name] = arg => { base(arg); bells(at, n, vol); }; };
+    add('go', 0, 8, 0.08); add('success', 0.05, 6, 0.06); add('streak', 0, 5, 0.06);
+    add('save', 0, 6, 0.07); add('record', 0.1, 10, 0.07); add('star', 0, 3, 0.05);
+  }
+
+  /* gentle looping background tune (pentatonic, very quiet); at Christmas a jollier one with bells */
+  const TUNE = XMAS ? [0, 4, 7, 4, 9, 7, 4, 7, 5, 9, 12, 9, 7, 4, 2, 4] : [0, 4, 7, 9, 7, 4, 2, 4, 0, 4, 7, 12, 9, 7, 4, 2];
   let beat = 300;
   function setFast(on) {
     beat = on ? 170 : 300;
@@ -68,6 +83,7 @@ NL.sound = (function () {
       const n = TUNE[step % TUNE.length], f = 261.63 * Math.pow(2, n / 12);
       tone(f, 0, 0.32, 'sine', 0.22, 0, musicGain);
       if (step % 4 === 0) tone(f / 2, 0, 0.6, 'triangle', 0.16, 0, musicGain);
+      if (XMAS && step % 2 === 1) bells(0, 3, 0.05, musicGain);
       step++;
     }, beat);
   }

@@ -82,6 +82,19 @@ change either list, edit `SAFE_NAMES`, `EXTRA_ANYWHERE` or `EXTRA_WORDS` in [`li
 | The game says nothing works at all | Open `/api/health`. If it doesn't say `"ok":true`, check the latest deployment on Vercel. |
 | The admin page says "not set up" | Add `ADMIN_PASSWORD` and `SESSION_SECRET` in Vercel, then redeploy. |
 
+## Christmas skin
+
+From 1 December to 1 January the game switches to Christmas by itself (going by the device's date):
+snow and twinkly lights, a snowy hill and a tree on the start screen, a Santa hat on Robo, red
+Start and Play again buttons, Christmas confetti, festive Robo lines, sleigh bells and a jollier tune.
+Snow stays off the play screen so nothing covers the atoms.
+
+- **Try it on any day:** open the game with `?season=christmas` (or `?season=none` to switch it off).
+  This is remembered until the tab is closed.
+- **Force it for everyone:** set `FORCE` at the top of [`public/js/season.js`](public/js/season.js).
+- **Change it:** decorations and lines in `public/js/festive.js`, colours in `public/css/season.css`,
+  the hat in `public/js/art.js`, bells and tune in `public/js/sound.js`.
+
 ## How the server keeps it fair
 
 The server runs every round ([`lib/engine.js`](lib/engine.js)):
@@ -173,6 +186,8 @@ public/               the game and the admin page (served as is, no build step)
   js/sound.js         sounds made in code (no audio files)
   js/board.js         leaderboard (from the server)
   js/main.js          wiring, keyboard, idle timers
+  js/season.js        is it Christmas? (runs first)
+  js/festive.js       Christmas decorations and Robo's festive lines
   assets/             logos and fonts
 api/                  Vercel serverless functions
   round/[action].js   start, mix, next, skip, hint, end, save
