@@ -49,3 +49,9 @@ alter table public.rounds enable row level security;
 alter table public.scores enable row level security;
 alter table public.blocked_names enable row level security;
 revoke all on public.rounds, public.scores, public.blocked_names from anon, authenticated;
+
+-- The game's server uses the service_role key. Newer Supabase projects don't give it access
+-- to tables made here automatically, so grant it (and only it) what the game needs.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.rounds, public.scores, public.blocked_names to service_role;
+grant usage, select on all sequences in schema public to service_role;
