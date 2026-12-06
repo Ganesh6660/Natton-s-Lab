@@ -20,6 +20,15 @@
 </head>
 <body class="on-splash">
 
+<!-- phones held sideways are too short to play: ask to turn upright (css/base.css) -->
+<div class="rotate" aria-live="polite">
+  <div class="rotate-in">
+    <div data-robo="wave"></div>
+    <svg class="rotate-phone" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4" fill="#fff" stroke="#16295E" stroke-width="3"/><circle cx="24" cy="38" r="2" fill="#16295E"/></svg>
+    <p>Turn your phone upright to play!</p>
+  </div>
+</div>
+
 <!-- sound + fullscreen (hidden during the game, which has its own sound button) -->
 <div class="corner">
   <button class="icon-btn board-btn" id="boardBtn" type="button" aria-label="Leaderboard (L)" title="Leaderboard (L)">

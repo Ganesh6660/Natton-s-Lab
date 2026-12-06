@@ -236,3 +236,68 @@
   #scr-board .tabs button{flex:1}
   #scr-end .rank{font-size:17px}
 }
+
+/* ===== phones: room for the corner buttons, and the end screen fits ===== */
+@media (max-width:760px){
+.corner{top:10px;right:10px;gap:8px}
+.corner .icon-btn{width:42px;height:42px}
+.corner .icon-btn svg{width:22px;height:22px}
+#scr-splash .splash{padding-top:64px}
+#scr-meet .meet{padding-top:66px}
+#scr-meet .meet-logo{top:10px}
+#scr-board .board{padding-top:64px}
+#scr-end .end{padding:70px 16px 20px;gap:18px}
+#scr-end .card{padding:30px 16px 16px;gap:6px}
+#scr-end .stamp{left:18px;top:-20px;font-size:24px;padding:8px 18px;transform:rotate(-6deg);animation-name:stampL}
+@keyframes stampL{from{transform:rotate(-6deg) scale(2.4);opacity:0}}
+#scr-end .built{font-size:20px;margin:0}
+#scr-end .count{font-size:76px}
+#scr-end .unit{font-size:22px}
+#scr-end .mols{font-size:14px}
+#scr-end .stars{margin:2px 0}
+#scr-end .stars svg{width:44px}
+#scr-end .stars svg:nth-child(2){width:56px}
+#scr-end .praise{font-size:19px}
+#scr-end .namecard{padding:18px 16px;gap:10px}
+#scr-end .namecard h2{font-size:24px}
+#scr-end .field{height:54px;font-size:24px}
+#scr-end .namecard .btn{min-height:52px;font-size:21px}
+#scr-end .namecard .note{display:none}
+}
+
+/* leaderboard on phones: the "Bow to the champ!" banner stays centred, and Play again is on the first screen */
+#scr-board .champ-banner{left:0;right:0;margin:0 auto;width:max-content;transform:none}
+@media (max-width:760px){
+#scr-board .board{gap:12px}
+#scr-board .head{gap:12px;flex-wrap:wrap}
+#scr-board .head img{display:none}
+#scr-board .head h1{font-size:26px}
+#scr-board .podium{padding-top:40px}
+#scr-board .av{width:52px;border-width:4px;font-size:24px}
+#scr-board .p1 .av{width:66px}
+#scr-board .pod .nm{font-size:16px}
+#scr-board .pod .sc{font-size:12px}
+#scr-board .pod .block{font-size:30px}
+#scr-board .p1 .block{height:84px}#scr-board .p2 .block{height:62px}#scr-board .p3 .block{height:46px}
+#scr-board .champ-banner{font-size:16px;padding:6px 14px}
+#scr-board .foot{gap:10px}
+#scr-board .foot .robo{width:64px}
+#scr-board .foot .bubble{font-size:16px}
+#scr-board .foot .btn{font-size:22px;min-height:56px}
+}
+/* short phones: start screen and round end */
+@media (max-width:760px) and (max-height:720px){
+#scr-splash .logo img{height:40px}
+#scr-splash .presents{display:none}
+#scr-splash .title{font-size:clamp(48px,14vw,64px)}
+#scr-splash .stagewrap{height:24vh}
+#scr-splash .bigrobo{width:min(34%,140px)}
+#scr-splash .start .btn{min-height:56px;font-size:22px}
+#scr-end .end{gap:14px}
+#scr-end .card{gap:4px}
+#scr-end .count{font-size:60px}
+#scr-end .mols,#scr-end .stats{display:none}
+#scr-end .namecard{gap:8px;padding:14px}
+#scr-end .namecard h2{font-size:20px}
+#scr-end .namecard label{display:none}
+}

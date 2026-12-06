@@ -88,6 +88,7 @@ label{font-weight:700;display:block;margin:0 0 6px}
 .table tr:last-child td{border-bottom:0}
 .table .num{text-align:right;font-variant-numeric:tabular-nums}
 .table .empty{color:var(--soft);text-align:center;padding:26px}
+@media (max-width:700px){.table .empty{text-align:left;position:sticky;left:0}}
 .table input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--blue)}
 .table tr.sel td{background:#F2F7FF}
 .mol b{display:block}.mol small{color:var(--soft)}

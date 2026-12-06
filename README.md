@@ -22,6 +22,7 @@ Supabase (Postgres).
 6. **Home:** the house button at the top right (or Esc, or the logo) goes back to the start screen from any page.
    In a round it asks first; points from a round you leave aren't saved.
 7. **Leaderboard:** the trophy button at the top right, or **See the leaderboard** on the Meet Robo screen, or L.
+8. **On a phone:** hold it upright. Sideways, Robo asks you to turn it (the screen is too short to play).
 
 ### Points
 
