@@ -1,0 +1,154 @@
+/* Natton's Lab — main game layout (screens 3–6) */
+.game{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative}
+
+/* ----- top bar ----- */
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 24px 8px;position:relative;z-index:20}
+.brandchip{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 18px 5px 5px;box-shadow:0 4px 0 var(--line)}
+.brandchip img{width:44px;height:44px;border-radius:50%}
+.brandchip b{font:800 22px/1 "Baloo 2",sans-serif;white-space:nowrap}
+.timer{flex:1;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 18px 8px 10px;box-shadow:0 4px 0 var(--line)}
+.timer svg{width:36px;height:36px;flex:none}
+.tbar{flex:1;height:18px;border-radius:99px;background:var(--cyan-l);overflow:hidden;box-shadow:inset 0 2px 0 rgba(22,41,94,.08)}
+.tbar i{display:block;height:100%;width:calc(var(--p)*100%);border-radius:99px;background:linear-gradient(90deg,var(--cyan),#5ADCF2);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.timer b{font:800 30px/1 "Baloo 2",sans-serif;min-width:2ch;text-align:right}
+.timer small{font-weight:800;color:var(--soft);margin-left:-8px}
+.score{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:5px 18px 5px 6px;box-shadow:0 4px 0 var(--line);white-space:nowrap}
+.duo{display:flex}
+.duo span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff}
+.duo .you{background:var(--org);color:#fff;font:800 13px/1 "Baloo 2",sans-serif;position:relative;z-index:1}
+.duo .rb{background:var(--navy);margin-left:-6px;overflow:hidden}
+.duo .rb .robo{width:46px;margin-top:10px}
+.score .lbl{font-weight:800;font-size:14px;color:var(--soft);line-height:1.1}
+.score .num{display:flex;align-items:center;gap:4px;font:800 32px/1 "Baloo 2",sans-serif}
+.score .num svg{width:28px;height:28px}
+.streak{display:flex;align-items:center;gap:6px;background:var(--org);color:#fff;border-radius:999px;padding:8px 16px 8px 10px;font:800 18px/1 "Baloo 2",sans-serif;white-space:nowrap;box-shadow:0 4px 0 #D2661A}
+.streak svg{width:26px;height:26px;transform-origin:50% 90%;animation:flame .5s ease-in-out infinite}
+
+/* ----- stage ----- */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.95fr);gap:20px;padding:6px 24px 10px;align-items:end}
+.robozone{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;height:100%;padding-bottom:4px}
+.robozone .bubble{max-width:330px;align-self:stretch}
+.robozone .robo{width:clamp(150px,30vh,240px)}
+.center{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end}
+
+.mission{width:100%;max-width:560px;background:#fff;border-radius:var(--r);padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;box-shadow:0 6px 0 var(--line);border:3px solid transparent}
+.mission .ico{width:60px;height:60px;border-radius:18px;background:var(--cyan-l);display:grid;place-items:center}
+.mission .ico svg{width:40px;height:40px}
+.mission .need{font-weight:800;font-size:14px;color:var(--soft)}
+.mission h2{font-size:clamp(22px,3.2vh + 4px,28px)}
+.slots{display:flex;gap:6px;margin-top:6px;align-items:center}
+.slots .ball{--s:34px}
+.slots .plus{font:800 20px "Baloo 2";color:var(--soft)}
+.slots .ball.want{outline:3px dashed var(--yel);outline-offset:3px;animation:pulse 1.2s ease-in-out infinite}
+.formula{font:800 34px/1 "Baloo 2",sans-serif;color:var(--blue);background:#EEF4FF;border-radius:16px;padding:10px 14px}
+.formula sub{font-size:.6em}
+
+.flaskwrap{position:relative;height:clamp(170px,calc(100vh - 440px),330px);aspect-ratio:240/300}
+.flaskwrap>div:first-child,.flask-svg{position:absolute;inset:0;width:100%;height:100%}
+.fl-bub{fill:#fff;opacity:0;animation:rise 3.4s ease-in infinite}
+.fl-liq{animation:slosh 4s ease-in-out infinite}
+@keyframes slosh{50%{transform:translateX(-30px)}}
+.inflask{position:absolute;left:16%;right:16%;bottom:7%;height:36%;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:4px}
+.inflask .ball{--s:clamp(38px,6.6vh,52px);animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.inflask .ball:nth-child(2){animation-delay:.1s}.inflask .ball:nth-child(3){animation-delay:.2s}
+.drop-ring{position:absolute;left:28%;right:28%;top:-4%;height:16%;border:4px dashed var(--yel);border-radius:50%;animation:pulse 1.2s ease-in-out infinite}
+.dragghost{position:absolute;left:50%;top:-6%;transform:translateX(-50%);animation:ghostdrop 2.2s ease-in infinite}
+.dragghost .ball{--s:clamp(46px,8vh,62px);box-shadow:0 14px 18px rgba(22,41,94,.25)}
+.dragghost svg{position:absolute;width:38px;right:-26px;bottom:-22px}
+@keyframes ghostdrop{0%{transform:translate(-50%,-10px);opacity:0}15%{opacity:1}55%{transform:translate(-50%,30px);opacity:1}75%,100%{transform:translate(-50%,120px) scale(.6);opacity:0}}
+
+.actions{display:flex;gap:14px;align-items:center}
+.btn.mix{min-width:230px;min-height:66px;font-size:34px;letter-spacing:.02em}
+.btn.mix svg{width:32px;height:32px}
+.btn.small{min-height:52px;font-size:18px;padding:0 20px}
+
+.shelf{background:rgba(255,255,255,.75);border-radius:var(--r);padding:16px;align-self:center;box-shadow:0 6px 0 rgba(207,224,245,.8)}
+.shelf h3{font-size:22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.shelf h3 span{background:var(--grn);color:#fff;border-radius:999px;padding:2px 12px;font-size:20px}
+.jars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jar{background:#fff;border-radius:16px;padding:6px 6px 8px;text-align:center;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.jar svg{width:100%;height:auto;max-height:52px}
+.jar.empty{background:transparent;border:3px dashed var(--line);box-shadow:none;display:grid;place-items:center;color:var(--soft);min-height:84px;font:800 30px "Baloo 2"}
+
+/* ----- atom tray on the bench ----- */
+.tray{background:linear-gradient(var(--navy2),var(--navy));padding:16px 24px 18px;display:flex;justify-content:center;gap:clamp(10px,1.6vw,24px);position:relative;box-shadow:inset 0 6px 0 var(--navy3)}
+.atom{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px 8px;border-radius:22px;background:rgba(255,255,255,.07);min-width:clamp(92px,8.5vw,118px);transition:transform .12s}
+.atom:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}
+.atom .ball{--s:clamp(54px,9.5vh,76px)}
+.atom .nm{color:#fff;font-weight:800;font-size:15px}
+.atom .key{position:absolute;top:6px;left:8px;font:800 12px/1 Nunito;color:#CFE0FF;background:rgba(255,255,255,.14);border-radius:6px;padding:3px 6px}
+.atom.lifted .ball{opacity:.25;filter:grayscale(1)}
+.atom.glow{background:rgba(255,201,60,.22)}
+.atom.glow::before{content:"";position:absolute;inset:-4px;border:4px solid var(--yel);border-radius:26px;animation:pulse 1.1s ease-in-out infinite}
+.atom.glow .ball{animation:bounce .9s ease-in-out infinite}
+.badge{position:absolute;top:-10px;right:-8px;min-width:34px;height:34px;border-radius:99px;display:grid;place-items:center;font:800 22px/1 "Baloo 2";color:#fff;border:3px solid #fff;box-shadow:0 3px 0 rgba(22,41,94,.2);padding:0 6px}
+.badge.add{background:var(--grn)}
+.badge.take{background:var(--org)}
+
+/* ----- wrong combo ----- */
+.flaskwrap.shake{animation:shake .7s ease-in-out infinite;animation-delay:.2s;transform-origin:50% 95%}
+.puff{position:absolute;border-radius:50%;background:#DCE4F0;animation:puff 2.2s ease-out infinite}
+.inflask .ball.extra{animation:hop .8s ease-in-out infinite;position:relative;overflow:visible}
+.inflask .ball.extra .badge{font-size:18px;min-width:28px;height:28px;top:-12px;right:-10px}
+
+/* ----- success overlay ----- */
+.reveal{position:absolute;inset:0;z-index:10;background:rgba(14,28,70,.93);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) minmax(0,.85fr);align-items:center;gap:20px;padding:96px 28px 24px;overflow:hidden}
+.rays{position:absolute;left:50%;top:52%;width:1400px;height:1400px;margin:-700px 0 0 -700px;opacity:.16;animation:spin 30s linear infinite}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:0;animation:fall linear infinite}
+.rv-mid{position:relative;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rv-mid .plus1{font:800 30px/1 "Baloo 2";background:var(--grn);border-radius:999px;padding:8px 20px;animation:pop .5s .9s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 5px 0 #3A9A2C}
+.rv-title{font:800 clamp(52px,9vh + 10px,92px)/1 "Baloo 2";color:var(--yel);display:flex;text-shadow:0 5px 0 #B9851A}
+.rv-title span{display:inline-block;animation:letter .5s cubic-bezier(.3,1.5,.5,1) both}
+.rv-formula{font:800 30px/1 "Baloo 2";color:var(--cyan)}
+.rv-formula sub{font-size:.6em}
+.rv-mol{height:clamp(170px,34vh,290px);aspect-ratio:1;background:radial-gradient(closest-side,#fff 0,#fff 62%,rgba(255,255,255,.25) 64%,transparent 72%);display:grid;place-items:center;border-radius:50%;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.rv-mol svg{width:82%;height:82%}
+.m-atom{animation:fly .7s cubic-bezier(.3,1.4,.5,1) both}
+.m-bond{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .35s ease-out forwards}
+.rv-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rv-side .robo{width:clamp(150px,30vh,230px)}
+.fact{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:0 6px 0 rgba(0,0,0,.2);animation:slidein .5s 1.1s both;max-width:320px}
+.fact .t{display:flex;align-items:center;gap:8px;font:800 20px "Baloo 2";color:var(--org);margin-bottom:4px}
+.fact .t svg{width:30px;height:30px}
+.fact p{margin:0;font:700 20px/1.3 "Baloo 2"}
+.hi5{animation:pop .5s 1.4s cubic-bezier(.3,1.6,.5,1) both}
+.next-note{color:#CFE0FF;font-weight:700;font-size:15px}
+.score.bump{animation:bump .6s 1s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 0 0 5px var(--grn),0 4px 0 var(--line)}
+@keyframes bump{50%{transform:scale(1.15)}}
+
+/* ----- phones / narrow ----- */
+@media (max-width:760px){
+  .topbar{flex-wrap:wrap;gap:8px;padding:10px 12px 6px}
+  .brandchip{padding:3px}.brandchip b{display:none}.brandchip img{width:40px;height:40px}
+  .timer{order:5;flex-basis:100%;max-width:none;padding:6px 14px 6px 8px}
+  .timer svg{width:28px;height:28px}.timer b{font-size:24px}
+  .score{margin-left:auto;padding:3px 12px 3px 4px}.score .lbl{display:none}.score .num{font-size:26px}
+  .duo span{width:36px;height:36px}.duo .rb .robo{width:40px}
+  .streak{padding:6px 10px 6px 6px;font-size:15px}.streak .txt{display:none}
+  .icon-btn{width:46px;height:46px}
+  .stage{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:4px 12px 8px;justify-content:flex-end}
+  .center{display:contents}
+  .mission{order:1;padding:10px 12px;gap:10px}
+  .mission .ico{width:46px;height:46px}.mission .ico svg{width:30px;height:30px}
+  .formula{font-size:24px;padding:8px 10px}
+  .robozone{order:2;flex-direction:row;height:auto;gap:12px;padding:0;align-items:center}
+  .robozone .robo{width:86px;flex:none;order:-1}
+  .robozone .bubble{font-size:16px;padding:10px 14px;max-width:none;flex:1}
+  .robozone .bubble::after{left:-13px;top:50%;bottom:auto;transform:translateY(-50%) rotate(135deg)}
+  .flaskwrap{order:3;align-self:center;height:clamp(150px,calc(100vh - 590px),260px)}
+  .actions{order:4;justify-content:center}
+  .actions{gap:10px}
+  .btn.mix{min-width:150px;min-height:58px;font-size:28px;padding:0 20px}
+  .btn.small{min-height:48px;padding:0 14px;font-size:16px}
+  .shelf{display:none}
+  .tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+  .tray{gap:8px;padding:10px 12px 12px}
+  .atom{min-width:0;padding:6px 4px;gap:3px}
+  .atom .ball{--s:44px}.atom .key{display:none}.atom .nm{font-size:13px}
+  .reveal{grid-template-columns:1fr;padding:120px 16px 16px;align-content:start;gap:12px;overflow:auto}
+  .rv-side.left{order:3}.rv-side.left .robo{width:90px}.rv-side.left .bubble{display:none}
+  .rv-side.right{order:2}
+  .rv-mol{height:180px}
+  .rv-title{font-size:56px}
+}

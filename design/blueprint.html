@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robo's Lab Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's science game for an exhibition stall, bright and warm
+   IDEA a game designer's blueprint pinned to the lab wall, Robo as the guide on every board
+   PICTURE Robo cheering beside a bubbling flask; then the 8-screen journey as phones in a row
+   COLOUR Natton navy #16295E dominant bands, cyan #1EC8E8 support, Junior orange/green/yellow accents, sky ground
+   TYPE Baloo 2 display + Nunito text (the same fonts the game will ship)
+   LAYOUT navy hero with title left and Robo scene right; stacks title, picture on phones */
+:root{color-scheme:light;--bg:#EEF6FF;--ink:#16295E;--navy:#16295E;--cyan:#1EC8E8;--blue:#2F6FD6;--org:#FF8A2A;--grn:#5CC94B;--yel:#FFC93C;--card:#fff;--soft:#5A6B92;--line:#D5E3F7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(38px,5.4vw,60px);text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);text-wrap:balance;margin-bottom:8px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:62ch;margin-bottom:24px}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.brand{background:#fff;border-radius:16px;padding:8px 14px;display:inline-block;margin-bottom:22px}
+.brand img{height:42px;display:block;max-width:100%}
+.hero p{color:#CFE0FF;font-size:18px;max-width:46ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px;white-space:nowrap}
+.pill b{color:var(--yel)}
+.scene svg{width:100%;height:auto;display:block}
+.circuit{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.float{animation:bob 3s ease-in-out infinite}
+.float.d2{animation-delay:-1s}.float.d3{animation-delay:-2s}
+@media(prefers-reduced-motion:reduce){.bob,.float{animation:none}}
+.journey{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:14px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.step{scroll-snap-align:start}
+.phone{background:var(--navy);border-radius:22px;padding:6px;box-shadow:0 6px 0 #c9dbf3}
+.phone svg{display:block;width:100%;height:auto;border-radius:16px}
+.step h3{font-size:18px;margin:12px 0 2px}
+.step .t{font-weight:800;color:var(--blue);font-size:14px}
+.step p{font-size:14px;color:var(--soft);margin:2px 0 0}
+.white{background:#fff}
+.scroll{overflow-x:auto}
+.loop{min-width:760px}
+.loop svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.white .card{background:var(--bg);border-color:transparent}
+.card svg{width:72px;height:auto}
+.card h3{margin-bottom:6px}
+.say{background:#E3F8FC;border-radius:14px 14px 14px 4px;padding:8px 12px;font-weight:800;font-size:15px;margin:6px 0 8px;display:inline-block}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin:2px 0}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px}
+th{font-family:"Baloo 2",sans-serif;font-size:16px;background:#F4F9FF}
+.mol{display:flex;align-items:center;gap:10px}
+.mol svg{width:96px;height:auto;flex:none}
+.mol b{display:block;font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1}
+.rec{display:flex;gap:4px;flex-wrap:wrap}
+.ball{--c:#ccc;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85) 0 12%,transparent 34%),var(--c);box-shadow:inset -3px -4px 0 rgba(0,0,0,.18),0 2px 0 rgba(22,41,94,.15);flex:none}
+.ball.H{--c:#F4F6FA;color:var(--navy);outline:2px solid #B8C4D9;outline-offset:-2px}
+.ball.O{--c:#FF4B4B}.ball.C{--c:#3A3F4B}.ball.N{--c:#3B7BFF}.ball.Na{--c:#A66BFF}.ball.Cl{--c:#2FBF63}
+.lvl{font-weight:800;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.panel{background:#fff;border-radius:22px;padding:20px}
+.white .panel{background:var(--bg)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;padding:46px 10px 8px;font-size:13px;font-weight:800;color:#fff}
+.sw div span{display:block;font-weight:600;opacity:.85}
+.atoms{display:flex;flex-wrap:wrap;gap:14px}
+.atoms figure{margin:0;text-align:center;font-weight:800;font-size:14px}
+.atoms .ball{width:58px;height:58px;font-size:22px;margin-bottom:4px}
+.robos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-weight:800;font-size:14px}
+.robos svg{width:100%;max-width:90px;height:auto}
+.fonts .big{font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;line-height:1}
+.motion td:first-child{font-weight:800;white-space:nowrap}
+.motion td:last-child{white-space:nowrap;color:var(--blue);font-weight:800}
+kbd{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;padding:1px 8px;font:800 14px Nunito,sans-serif;white-space:nowrap}
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;font-size:15px}
+pre{background:var(--navy);color:#DDEBFF;border-radius:18px;padding:16px 18px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0}
+pre .k{color:var(--yel)}pre .c{color:#7FA3D9}
+.dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.dec li{background:#fff;border-radius:16px;padding:14px 16px;font-size:15px}
+.dec b{display:block;font-family:"Baloo 2",sans-serif;font-size:17px;color:var(--blue)}
+.next{background:var(--navy);color:#fff}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center}
+.next p{color:#CFE0FF}
+.next ol{margin:0;padding-left:20px;color:#fff;font-size:17px}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.next .wrap{grid-template-columns:1fr}.next svg{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:flex;gap:10px}.stack td::before{content:attr(data-l);font-weight:800;min-width:5.5em;color:var(--soft);font-size:13px}.robos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gH" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D3DAE6"/></radialGradient>
+<radialGradient id="gO" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FF9A9A"/><stop offset="1" stop-color="#E23434"/></radialGradient>
+<radialGradient id="gC" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#7A8090"/><stop offset="1" stop-color="#2A2E38"/></radialGradient>
+<radialGradient id="gN" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#8DB4FF"/><stop offset="1" stop-color="#2560E0"/></radialGradient>
+<radialGradient id="gNa" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#CDA8FF"/><stop offset="1" stop-color="#8A4AF0"/></radialGradient>
+<radialGradient id="gCl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#8BE6AC"/><stop offset="1" stop-color="#1FA552"/></radialGradient>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FE3F5"/><stop offset="1" stop-color="#1EC8E8"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16295E"/></marker>
+</defs></svg>
+
+<header class="band hero">
+<svg class="circuit" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#1EC8E8" stroke-width="2"><path d="M0 80H220L260 120H520"/><path d="M0 420H180L230 370H460L500 330"/><path d="M1200 60H980L940 100H760"/><path d="M1200 440H1020L980 400H820"/></g><g fill="#1EC8E8"><circle cx="520" cy="120" r="5"/><circle cx="500" cy="330" r="5"/><circle cx="760" cy="100" r="5"/><circle cx="820" cy="400" r="5"/></g></svg>
+<div class="wrap">
+<div>
+<span class="brand"><img src="../public/assets/brand/skillx-junior-wordmark.jpg" alt="Natton SkillX Junior"></span>
+<h1>Robo's Lab: how the whole game works</h1>
+<p>A 90-second team-up. Robo asks for something we need, the kid taps atoms into the flask, presses MIX, and the two of them celebrate every molecule they build together.</p>
+<div class="pills"><span class="pill"><b>8</b> screens</span><span class="pill"><b>90 s</b> rounds</span><span class="pill"><b>8</b> molecules</span><span class="pill"><b>100%</b> offline</span><span class="pill">Laptop + phone</span></div>
+</div>
+<div class="scene" id="hero"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>One visit takes about two minutes, start to leaderboard</h2>
+<p class="lead">Each screen has one job and gets it across with pictures, not reading. The splash and leaderboard loop on their own, so the stall always looks alive.</p>
+<div class="journey" id="journey"></div>
+<p class="note">Swipe or scroll sideways to see all 8 screens. These are rough sketches; the Phase 3 mockups will be the real look.</p>
+</div>
+</section>
+
+<section class="band white">
+<div class="wrap">
+<h2>The 90-second loop: build, mix, celebrate, repeat</h2>
+<p class="lead">The kid never gets stuck and never fails. A Skip button is always there, a wrong mix sends them straight back to try again, and Robo steps in with a hint if they go quiet or miss twice.</p>
+<div class="scroll"><div class="loop" id="loop"></div></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>What happens on each screen</h2>
+<p class="lead">Robo's lines are written in advance and picked at random so repeat players hear something new. Every screen also works with a keyboard.</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band white">
+<div class="wrap">
+<h2>Eight molecules, from easiest to hardest</h2>
+<p class="lead">The first four missions follow this order so every player wins early. After that, missions come at random from all eight, never the same one twice in a row. Adding a molecule later means adding one entry to the data file.</p>
+<table class="stack"><thead><tr><th>Molecule</th><th>Recipe</th><th>Robo's mission</th><th>Fun fact</th><th>Level</th></tr></thead><tbody id="mols"></tbody></table>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap grid2">
+<div class="panel">
+<h2>Scoring that is always about the team</h2>
+<p>Every molecule is <b>+1 for You + Robo</b>. There are no minus points.</p>
+<table><tbody>
+<tr><td>⭐</td><td>1 to 3 molecules</td><td>"Great start, scientist!"</td></tr>
+<tr><td>⭐⭐</td><td>4 to 6 molecules</td><td>"We make a great team!"</td></tr>
+<tr><td>⭐⭐⭐</td><td>7 or more</td><td>"Super scientist duo!"</td></tr>
+</tbody></table>
+<p style="margin-top:14px">Streaks: 3, 5 and 7 in a row light a flame on the score and make Robo spin. Skipping costs nothing but resets the streak. The timer <b>pauses</b> during each 2-second celebration, so celebrating never costs time.</p>
+<p>Leaderboard ties go to fewer wrong mixes, then to whoever played first.</p>
+</div>
+<div class="panel">
+<h2>Two ways to play, picked on the Meet Robo screen</h2>
+<p><b>Easy</b> (younger kids): the mission card shows the recipe as coloured balls, like 2 white + 1 red.</p>
+<p><b>Challenge</b> (older kids): the card shows only the story and the formula. Robo's hint reveals the recipe.</p>
+<h3 style="margin:18px 0 10px">Keyboard for the stall laptop</h3>
+<div class="keys">
+<span><kbd>1</kbd>–<kbd>6</kbd></span><span>Add H, O, C, N, Na, Cl</span>
+<span><kbd>Space</kbd> <kbd>Enter</kbd></span><span>MIX</span>
+<span><kbd>Backspace</kbd></span><span>Take out the last atom</span>
+<span><kbd>S</kbd> / <kbd>M</kbd></span><span>Skip mission / mute</span>
+<span>Any key</span><span>Skip the intro</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band white">
+<div class="wrap">
+<h2>The look: Natton brand colours, a friendly mascot, squishy atoms</h2>
+<p class="lead">Mascot-based design with Flat 2.0 layouts and a touch of clay on the things kids touch. Every colour comes from the SkillX Junior logo.</p>
+<div class="grid2">
+<div class="panel">
+<h3 style="margin-bottom:12px">Brand palette</h3>
+<div class="sw">
+<div style="background:#16295E">Navy<span>#16295E</span></div>
+<div style="background:#1EC8E8">Cyan<span>#1EC8E8</span></div>
+<div style="background:#2F6FD6">Blue<span>#2F6FD6</span></div>
+<div style="background:#FF8A2A">Orange<span>#FF8A2A</span></div>
+<div style="background:#5CC94B">Green<span>#5CC94B</span></div>
+<div style="background:#FFC93C;color:#16295E">Yellow<span>#FFC93C</span></div>
+</div>
+<div class="fonts" style="margin-top:18px"><div class="big">Baloo 2 for big words</div><p style="margin-top:6px">Nunito for everything else: round, friendly and easy for first readers.</p></div>
+</div>
+<div class="panel">
+<h3 style="margin-bottom:12px">Atoms: real chemistry colours, glossy and squishy</h3>
+<div class="atoms" id="atoms"></div>
+<h3 style="margin:22px 0 8px">Robo's five moods</h3>
+<div class="robos" id="robos"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Every action gets a reaction</h2>
+<p class="lead">For these kids the feel matters as much as the game. Only cheap animations are used (moving, scaling and fading), so it stays smooth on a laptop with no graphics card.</p>
+<table class="motion stack"><thead><tr><th>Moment</th><th>What kids see and hear</th><th>Length</th></tr></thead><tbody id="motion"></tbody></table>
+</div>
+</section>
+
+<section class="band white">
+<div class="wrap">
+<h2>Under the hood: plain files that open with a double-click</h2>
+<p class="lead">No build step, no internet, no libraries to download. Fonts and the logo are saved inside the folder. Molecules are drawn by a small SVG drawer written for this game instead of d3-molecule, which saves about 250 KB and lets the reveal animation do exactly what we want.</p>
+<div class="grid2">
+<pre><span class="c">robos-lab/</span>
+├── index.html          <span class="c">open this, it runs</span>
+├── css/
+│   ├── base.css        <span class="c">colours, fonts, buttons</span>
+│   ├── screens.css     <span class="c">layout for all 8 screens</span>
+│   └── anim.css        <span class="c">every animation</span>
+├── js/
+│   ├── data/molecules.js   <span class="c">the 8 molecules</span>
+│   ├── data/robo-lines.js  <span class="c">everything Robo says</span>
+│   ├── game.js         <span class="c">timer, score, streaks</span>
+│   ├── screens.js      <span class="c">switching screens</span>
+│   ├── atoms.js        <span class="c">tap + drag (touch and mouse)</span>
+│   ├── reveal.js       <span class="c">molecule drawing + confetti</span>
+│   ├── sound.js        <span class="c">sounds made in code</span>
+│   ├── board.js        <span class="c">leaderboard on this device</span>
+│   └── main.js
+├── assets/brand/       <span class="c">SkillX Junior logos</span>
+├── assets/fonts/       <span class="c">Baloo 2 + Nunito</span>
+└── mockups/            <span class="c">Phase 3: 8 screens + index</span></pre>
+<pre><span class="c">// One molecule = one entry. Add more any time.</span>
+{ id: <span class="k">'h2o'</span>, name: <span class="k">'Water'</span>, formula: <span class="k">'H₂O'</span>,
+  recipe:  { H: 2, O: 1 },
+  level:   2,
+  mission: <span class="k">'We need water to drink!'</span>,
+  fact:    <span class="k">'Water covers about 71% of Earth.'</span>,
+  atoms: [ { e:<span class="k">'O'</span>, x:60, y:28 },
+           { e:<span class="k">'H'</span>, x:32, y:48 },
+           { e:<span class="k">'H'</span>, x:88, y:48 } ],
+  bonds: [ [0,1,1], [0,2,1] ] }  <span class="c">// [from, to, single/double/triple]</span>
+
+<span class="c">// What the game remembers during a round</span>
+state = { screen:<span class="k">'play'</span>, mode:<span class="k">'easy'</span>, timeLeft:90,
+  score:0, streak:0, misses:0, hintsUsed:0,
+  mission:<span class="k">'h2o'</span>, flask:[<span class="k">'H'</span>,<span class="k">'O'</span>], idleSeconds:0 }
+
+<span class="c">// Saved on this device: top 10</span>
+{ name:<span class="k">'Aarav'</span>, score:7, stars:3, misses:1, date:<span class="k">'2026-12-06'</span> }</pre>
+</div>
+<ul class="dec" style="margin-top:22px">
+<li><b>Works offline</b>No internet, camera or microphone. Robo's lines are pre-written.</li>
+<li><b>Fast</b>Whole game under 400 KB. Confetti capped at 60 pieces.</li>
+<li><b>Touch and mouse</b>One input system for both. Every button is at least 56px.</li>
+<li><b>Never stuck</b>After 30 s with nobody playing, the game returns to the splash screen.</li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Choices I made from your "default" answers</h2>
+<p class="lead">Change any of these when you review. They are cheap to change now and expensive later.</p>
+<ul class="dec">
+<li><b>Fonts</b>Baloo 2 for headings and Nunito for text, saved in the folder.</li>
+<li><b>Robo</b>White head with a navy screen-face, cyan body, yellow antenna light. Cheerful and a bit clumsy. Speaks English.</li>
+<li><b>Atoms</b>Standard chemistry colours with the letter and the full name underneath.</li>
+<li><b>Building</b>Tap or drag atoms into the flask (max 6), then press MIX to check.</li>
+<li><b>Hints</b>After 8 seconds of no action or 2 wrong mixes. First Robo hints in words, then the right atom glows in the tray.</li>
+<li><b>Missions</b>4 in fixed easy-to-hard order, then random. Skip button included.</li>
+<li><b>Modes</b>Easy and Challenge, picked with two big buttons before the round.</li>
+<li><b>Leaderboard</b>Top 10 saved on each device. Hold the logo for 3 seconds to clear it (for each exhibition day). A short bad-word filter on names.</li>
+<li><b>Sound</b>Effects and soft background music made in code, with a mute button and the M key.</li>
+<li><b>Feel</b>"I'm a real scientist" and "Robo is my buddy".</li>
+<li><b>From Realify</b>Same "NATTON SkillX Junior presents…" intro, "tap or press any key to skip", streaks and a champion banner.</li>
+</ul>
+</div>
+</section>
+
+<section class="band next">
+<div class="wrap">
+<div>
+<h2>Next: Phase 3, the animated mockups</h2>
+<p>Once you approve this plan, I'll build all 8 screens as HTML and CSS mockups in the mockups folder, each at laptop (1366×768) and phone (390×844) size, with the key animations running. No game logic yet.</p>
+<ol><li>Reply "approved", or list what to change.</li><li>I build the mockups and stop for your review.</li><li>Only then do we write the real game.</li></ol>
+</div>
+<div id="nextRobo"></div>
+</div>
+</section>
+
+<script>
+{
+const R={H:9,O:12,C:12,N:12,Na:13,Cl:13};
+const ball=(x,y,r,e)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g${e})" stroke="${e==='H'?'#AEB9CC':'none'}" stroke-width="1"/><text x="${x}" y="${y+r*.36}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${r*(e.length>1?.8:1)}" fill="${e==='H'?'#16295E':'#fff'}">${e}</text>`;
+const star=(cx,cy,r,f)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1)}return `<path d="${p}Z" fill="${f}" stroke="#16295E" stroke-width="1"/>`};
+const flask=(x,y,s,bub)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 10L14 10L22 22Q24 28 18 28L-18 28Q-24 28 -22 22Z" fill="url(#liq)"/><path d="M-6 -14L-6 -4L-22 22Q-24 28 -18 28L18 28Q24 28 22 22L6 -4L6 -14" fill="rgba(255,255,255,.35)" stroke="#16295E" stroke-width="2.4" stroke-linejoin="round"/><rect x="-9" y="-18" width="18" height="5" rx="2.5" fill="#fff" stroke="#16295E" stroke-width="2"/>${bub?'<circle cx="-5" cy="18" r="2.5" fill="#fff" opacity=".8"/><circle cx="6" cy="14" r="1.8" fill="#fff" opacity=".8"/><circle cx="2" cy="4" r="1.5" fill="#fff" opacity=".7"/>':''}</g>`;
+const ARMS={happy:[-50,50],cheer:[55,-55],think:[-50,-125],oops:[12,-12],hint:[-50,-20]};
+const roboG=m=>{const [l,r]=ARMS[m];let eyes,mouth,extra='';
+ if(m==='cheer'){eyes='<path d="M40 49q7-10 14 0M66 49q7-10 14 0" fill="none" stroke="#1EC8E8" stroke-width="4" stroke-linecap="round"/>';mouth='<path d="M50 56q10 13 20 0z" fill="#1EC8E8"/>'}
+ else if(m==='think'){eyes='<circle cx="50" cy="43" r="6" fill="#1EC8E8"/><circle cx="76" cy="43" r="6" fill="#1EC8E8"/>';mouth='<circle cx="62" cy="59" r="3" fill="#1EC8E8"/>'}
+ else if(m==='oops'){eyes='<path d="M41 42l10 5-10 5M79 42l-10 5 10 5" fill="none" stroke="#1EC8E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';mouth='<path d="M50 60q5-4 10 0q5 4 10 0" fill="none" stroke="#1EC8E8" stroke-width="3" stroke-linecap="round"/>';extra='<path d="M104 26q5 8 0 11q-5-3 0-11z" fill="#8FE3F5" stroke="#16295E" stroke-width="1.5"/>'}
+ else if(m==='hint'){eyes='<circle cx="47" cy="46" r="7" fill="#1EC8E8"/><path d="M66 47q7-8 14 0" fill="none" stroke="#1EC8E8" stroke-width="4" stroke-linecap="round"/>';mouth='<path d="M52 57q8 7 16 0" fill="none" stroke="#1EC8E8" stroke-width="3.5" stroke-linecap="round"/>'}
+ else{eyes='<circle cx="47" cy="46" r="7" fill="#1EC8E8"/><circle cx="73" cy="46" r="7" fill="#1EC8E8"/><circle cx="49.5" cy="43.5" r="2.2" fill="#fff"/><circle cx="75.5" cy="43.5" r="2.2" fill="#fff"/>';mouth='<path d="M52 57q8 7 16 0" fill="none" stroke="#1EC8E8" stroke-width="3.5" stroke-linecap="round"/>'}
+ return `<ellipse cx="60" cy="134" rx="30" ry="5" fill="#16295E" opacity=".18"/><rect x="12" y="89" width="26" height="10" rx="5" fill="#fff" stroke="#16295E" stroke-width="2.5" transform="rotate(${l} 36 94)"/><rect x="82" y="89" width="26" height="10" rx="5" fill="#fff" stroke="#16295E" stroke-width="2.5" transform="rotate(${r} 84 94)"/><rect x="42" y="118" width="14" height="12" rx="5" fill="#16295E"/><rect x="64" y="118" width="14" height="12" rx="5" fill="#16295E"/><rect x="34" y="80" width="52" height="42" rx="18" fill="#1EC8E8" stroke="#16295E" stroke-width="3"/><path d="M40 92q4-7 12-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="60" cy="101" r="8" fill="#fff" stroke="#16295E" stroke-width="2"/><circle cx="60" cy="101" r="3" fill="#FF8A2A"/><line x1="60" y1="18" x2="60" y2="7" stroke="#16295E" stroke-width="3"/><circle cx="60" cy="6" r="6" fill="#FFC93C" stroke="#16295E" stroke-width="2"/><rect x="16" y="18" width="88" height="64" rx="28" fill="#fff" stroke="#16295E" stroke-width="3"/><rect x="26" y="28" width="68" height="44" rx="18" fill="#16295E"/>${eyes}${mouth}<circle cx="34" cy="60" r="3.5" fill="#FF8A2A" opacity=".7"/><circle cx="86" cy="60" r="3.5" fill="#FF8A2A" opacity=".7"/>${extra}`};
+const robo=(m,label)=>`<svg viewBox="0 0 120 142" role="img" aria-label="${label||'Robo, '+m}">${roboG(m)}</svg>`;
+
+/* hero */
+document.getElementById('hero').innerHTML=`<svg viewBox="0 0 520 380" role="img" aria-label="Robo cheering next to a bubbling flask with a water molecule floating above it">
+<ellipse cx="260" cy="350" rx="230" ry="16" fill="#0E1D47"/>
+<rect x="250" y="300" width="250" height="50" rx="10" fill="#22377A"/><rect x="250" y="300" width="250" height="8" rx="4" fill="#2D4794"/>
+<g transform="translate(20 58) scale(2.05)"><g class="bob">${roboG('cheer')}</g></g>
+${flask(380,248,2.4,true)}
+<g class="float"><line x1="368" y1="96" x2="342" y2="118" stroke="#fff" stroke-width="5"/><line x1="392" y1="96" x2="418" y2="118" stroke="#fff" stroke-width="5"/>${ball(380,92,24,'O')}${ball(338,122,17,'H')}${ball(422,122,17,'H')}</g>
+<g class="float d2">${ball(290,60,13,'C')}</g><g class="float d3">${ball(476,190,13,'N')}</g><g class="float d2">${ball(470,52,11,'Cl')}</g>
+${star(300,190,9,'#FFC93C')}${star(488,110,7,'#5CC94B')}${star(250,30,6,'#FF8A2A')}
+</svg>`;
+
+/* journey thumbnails */
+const bg=c=>`<rect width="100" height="178" fill="${c}"/>`;
+const tray=(glow)=>`<rect x="5" y="146" width="90" height="28" rx="9" fill="#fff" stroke="#D5E3F7"/>${glow?'<circle cx="13" cy="160" r="9" fill="#FFC93C" opacity=".7"/>':''}${['H','O','C','N','Na','Cl'].map((e,i)=>ball(13+i*14.8,160,6,e)).join('')}`;
+const top=`<rect x="6" y="7" width="58" height="7" rx="3.5" fill="#D5E3F7"/><rect x="6" y="7" width="40" height="7" rx="3.5" fill="#1EC8E8"/>${star(74,10.5,5,'#FFC93C')}<text x="82" y="14" font-size="9" font-weight="800" fill="#16295E" font-family="Nunito">4</text>`;
+const card=`<rect x="6" y="20" width="88" height="30" rx="8" fill="#fff" stroke="#D5E3F7"/><text x="12" y="32" font-size="7.5" font-weight="800" fill="#16295E" font-family="Nunito">We need water!</text>${ball(16,42,4.5,'H')}${ball(27,42,4.5,'H')}${ball(38,42,4.5,'O')}`;
+const bubble=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="16" rx="7" fill="#fff" stroke="#16295E" stroke-width="1"/><text x="${x+w/2}" y="${y+11}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#16295E" font-family="Nunito">${t}</text>`;
+const mini=(m,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${roboG(m)}</g>`;
+const T={
+splash:bg('#16295E')+`<text x="50" y="34" text-anchor="middle" font-size="7.5" fill="#CFE0FF" font-family="Nunito" font-weight="800">NATTON SkillX Junior</text><text x="50" y="46" text-anchor="middle" font-size="7" fill="#CFE0FF" font-family="Nunito">presents</text><text x="50" y="76" text-anchor="middle" font-size="22" fill="#FFC93C" font-family="Baloo 2,sans-serif" font-weight="800">ROBO'S</text><text x="50" y="98" text-anchor="middle" font-size="22" fill="#1EC8E8" font-family="Baloo 2,sans-serif" font-weight="800">LAB</text>${mini('happy',27,106,.38)}<text x="50" y="172" text-anchor="middle" font-size="6.5" fill="#CFE0FF" font-family="Nunito">tap to start</text>`,
+meet:bg('#EEF6FF')+mini('happy',8,10,.42)+bubble(54,18,42,"Hi! I'm Robo")+`${ball(18,100,9,'H')}<path d="M31 100h8" stroke="#16295E" stroke-width="2" marker-end="url(#ar)"/>${flask(52,98,.8,true)}<path d="M66 100h8" stroke="#16295E" stroke-width="2" marker-end="url(#ar)"/>${star(85,100,9,'#FFC93C')}<rect x="8" y="128" width="40" height="22" rx="10" fill="#5CC94B"/><text x="28" y="143" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Nunito">Easy</text><rect x="52" y="128" width="40" height="22" rx="10" fill="#FF8A2A"/><text x="72" y="143" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Nunito">Challenge</text>`,
+game:bg('#EEF6FF')+top+card+flask(44,96,1.3,true)+mini('happy',66,62,.26)+`<rect x="26" y="128" width="40" height="13" rx="6.5" fill="#2F6FD6"/><text x="46" y="137.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff" font-family="Nunito">MIX!</text>`+tray(),
+hint:bg('#EEF6FF')+top+card+flask(30,98,1.1,false)+mini('hint',50,58,.36)+bubble(36,54,58,'2 H + 1 O!')+tray(true),
+success:bg('#16295E')+`<text x="50" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#FFC93C" font-family="Baloo 2,sans-serif">+1 Water!</text><line x1="50" y1="62" x2="32" y2="80" stroke="#fff" stroke-width="3"/><line x1="50" y1="62" x2="68" y2="80" stroke="#fff" stroke-width="3"/>${ball(50,60,14,'O')}${ball(30,82,10,'H')}${ball(70,82,10,'H')}${[[12,40,'#FF8A2A'],[88,44,'#5CC94B'],[20,100,'#FFC93C'],[84,98,'#1EC8E8'],[10,70,'#5CC94B'],[92,72,'#FF8A2A']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="5" height="3" fill="${c}" transform="rotate(${i*35} ${x} ${y})"/>`).join('')}<rect x="8" y="112" width="84" height="28" rx="8" fill="#fff"/><text x="50" y="124" text-anchor="middle" font-size="6.8" font-weight="800" fill="#16295E" font-family="Nunito">Water covers about</text><text x="50" y="134" text-anchor="middle" font-size="6.8" font-weight="800" fill="#16295E" font-family="Nunito">71% of Earth!</text>${mini('cheer',36,140,.28)}`,
+wrong:bg('#EEF6FF')+top+card+flask(32,98,1.1,false)+`<g fill="#C9D3E3"><circle cx="24" cy="70" r="7"/><circle cx="33" cy="64" r="8"/><circle cx="42" cy="71" r="6"/></g>`+mini('oops',52,64,.34)+bubble(40,54,54,'So close!')+tray(),
+end:bg('#EEF6FF')+mini('cheer',32,6,.3)+`<text x="50" y="62" text-anchor="middle" font-size="8" font-weight="800" fill="#16295E" font-family="Nunito">You + Robo built</text><text x="50" y="82" text-anchor="middle" font-size="18" font-weight="800" fill="#2F6FD6" font-family="Baloo 2,sans-serif">7 molecules</text>${star(28,98,9,'#FFC93C')}${star(50,96,11,'#FFC93C')}${star(72,98,9,'#FFC93C')}<rect x="10" y="116" width="80" height="18" rx="8" fill="#fff" stroke="#2F6FD6" stroke-width="1.5"/><text x="16" y="128" font-size="7.5" fill="#5A6B92" font-family="Nunito">Your name</text><rect x="22" y="142" width="56" height="18" rx="9" fill="#5CC94B"/><text x="50" y="154" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Nunito">SAVE</text>`,
+board:bg('#16295E')+`<text x="50" y="22" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif">Hall of Scientists</text>`+[0,1,2,3,4,5].map(i=>`<rect x="8" y="${32+i*22}" width="84" height="18" rx="7" fill="${i===2?'#FFC93C':'#22377A'}"/><circle cx="18" cy="${41+i*22}" r="5" fill="${['#FFC93C','#D5E3F7','#FF8A2A','#1EC8E8','#5CC94B','#2F6FD6'][i]}"/><rect x="27" y="${38+i*22}" width="${38-i*3}" height="6" rx="3" fill="${i===2?'#16295E':'#CFE0FF'}" opacity=".8"/><text x="86" y="${44+i*22}" text-anchor="end" font-size="8" font-weight="800" fill="${i===2?'#16295E':'#fff'}" font-family="Nunito">${9-i}</text>`).join('')+star(18,30,5,'#FFC93C')
+};
+const STEPS=[['splash','Splash','3 s, skippable','Natton SkillX Junior presents… ROBO\'S LAB. Robo zooms in and waves.'],['meet','Meet Robo','5 s','Robo says hi. One picture shows how to play. Pick Easy or Challenge.'],['game','Main game','90 s','Mission card, timer, score, flask, MIX button and the atom tray.'],['hint','Hint','when stuck','Robo leans in, then the right atom glows in the tray.'],['success','Success','2 s','Atoms snap into the molecule, confetti, a fun fact, +1.'],['wrong','Wrong combo','1 s','A soft puff of smoke. Robo says what to change. Try again.'],['end','Round end','15 s','"You + Robo built 7 molecules!" Stars drop in. Type a name.'],['board','Leaderboard','loops','Top 10. Your row slides in with a spotlight. Back to splash.']];
+document.getElementById('journey').innerHTML=STEPS.map(([k,n,t,d])=>`<div class="step"><div class="phone"><svg viewBox="0 0 100 178" role="img" aria-label="${n} screen sketch">${T[k]}</svg></div><h3>${n}</h3><div class="t">${t}</div><p>${d}</p></div>`).join('');
+
+/* loop diagram */
+const st=(x,y,w,t,sub,fill,ink)=>`<rect x="${x}" y="${y}" width="${w}" height="${sub?58:46}" rx="23" fill="${fill}" stroke="#16295E" stroke-width="2.5"/><text x="${x+w/2}" y="${y+(sub?25:29)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="18" fill="${ink||'#16295E'}">${t}</text>${sub?`<text x="${x+w/2}" y="${y+44}" text-anchor="middle" font-family="Nunito" font-weight="600" font-size="12.5" fill="${ink||'#16295E'}">${sub}</text>`:''}`;
+const lab=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" font-family="Nunito" font-weight="800" font-size="13" fill="#16295E" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${t}</text>`;
+document.getElementById('loop').innerHTML=`<svg viewBox="0 0 960 360" role="img" aria-label="Game loop: mission, add atoms, mix, check recipe; right goes to molecule reveal then next mission, wrong goes to try again; idle or two misses brings Robo's hint">
+<rect x="20" y="10" width="920" height="30" rx="15" fill="#E3F8FC"/><rect x="20" y="10" width="640" height="30" rx="15" fill="#1EC8E8"/><text x="36" y="30" font-family="Nunito" font-weight="800" font-size="14" fill="#16295E">90-second timer runs the whole round (pauses during celebrations)</text>
+${st(20,150,150,'Mission','"We need water!"','#fff')}
+${st(220,150,160,'Add atoms','tap or drag','#fff')}
+${st(430,156,120,'MIX!','', '#2F6FD6','#fff')}
+<path d="M650 140L710 179L650 218L590 179Z" fill="#FFC93C" stroke="#16295E" stroke-width="2.5"/><text x="650" y="176" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#16295E">Right</text><text x="650" y="192" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#16295E">recipe?</text>
+${st(770,150,170,'Molecule!','+1, confetti, fact','#5CC94B','#fff')}
+${st(210,60,180,'Robo hint','words, then glow','#fff')}
+${st(560,272,180,'So close!','Robo says what to fix','#fff')}
+<g fill="none" stroke="#16295E" stroke-width="2.5" marker-end="url(#ar)">
+<path d="M170 179H214"/><path d="M380 179H424"/><path d="M550 179H584"/><path d="M710 179H764"/>
+<path d="M650 218V266"/><path d="M560 301H300V214"/>
+<path d="M330 150V124"/><path d="M270 118V146"/>
+<path d="M855 208V330Q855 344 840 344H110Q95 344 95 330V214"/>
+</g>
+${lab(737,172,'yes','middle')}${lab(664,246,'no','start')}${lab(400,140,'8 s idle or 2 misses','start')}${lab(470,332,'next mission (easy first, then random)','middle')}
+</svg>`;
+
+/* screen cards */
+const CARDS=[['happy','Splash','Hi hi! Ready to do science?',['Logo pops in, ROBO\'S LAB letters bounce in one by one','Robo flies up and waves','"Tap or press any key to skip"']],
+['happy','Meet Robo',"I'm Robo, your lab buddy!",['One picture: tap atom → flask → MIX → star','Two big buttons: Easy (green) or Challenge (orange)','Countdown 3, 2, 1, GO!']],
+['happy','Main game','We need water to drink!',['Top: timer bar and team score with streak flame','Middle: mission card, glass flask, big MIX button','Bottom: tray of 6 atoms, each 64px with its name']],
+['hint','Hint','Psst… water needs 2 H and 1 O!',['Step 1: Robo leans in with the hint in words','Step 2: the next missing atom glows and bounces','Easy mode hints show which atoms are extra']],
+['cheer','Success',"WOW! We made water! High five!",['Atoms fly into place and bonds draw themselves','Confetti in the Junior colours, +1 flies to the score','One-line fun fact, tap the high-five to go on']],
+['oops','Wrong combo','Ooh, so close! Water needs 1 more H.',['A soft grey puff, never red crosses or buzzers','Robo wobbles and scratches his head','Atoms hop back to the tray to try again']],
+['cheer','Round end','You + Robo built 7 molecules!',['"Time!" then the number counts up','Stars drop in one by one with a rising chime','Name box (12 letters) and a big SAVE button']],
+['happy','Leaderboard','Bow to the champ!',['Hall of Super Scientists, top 10','Your row slides in with a spotlight, crown for #1','Play Again button; back to splash after 30 s']]];
+document.getElementById('cards').innerHTML=CARDS.map(([m,n,s,l])=>`<article class="card">${robo(m)}<div><h3>${n}</h3><div class="say">${s}</div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+
+/* molecules */
+const MOLS=[
+{n:'Hydrogen',f:'H<sub>2</sub>',lv:'Level 1',ms:'Let\'s fuel our rocket!',fact:'The lightest gas in the universe. It fuels rockets!',a:[['H',40,35],['H',80,35]],b:[[0,1,1]]},
+{n:'Oxygen',f:'O<sub>2</sub>',lv:'Level 1',ms:'Help me breathe!',fact:'Every breath you take carries oxygen to your whole body.',a:[['O',38,35],['O',82,35]],b:[[0,1,2]]},
+{n:'Nitrogen',f:'N<sub>2</sub>',lv:'Level 1',ms:'Let\'s fill the air around us!',fact:'Most of the air you breathe, about 78%, is nitrogen.',a:[['N',38,35],['N',82,35]],b:[[0,1,3]]},
+{n:'Water',f:'H<sub>2</sub>O',lv:'Level 2',ms:'We need water to drink!',fact:'Water covers about 71% of Earth.',a:[['O',60,28],['H',30,50],['H',90,50]],b:[[0,1,1],[0,2,1]]},
+{n:'Table salt',f:'NaCl',lv:'Level 2',ms:'My chips need salt!',fact:'Your body uses salt to send messages along your nerves.',a:[['Na',38,35],['Cl',84,35]],b:[[0,1,0]]},
+{n:'Carbon dioxide',f:'CO<sub>2</sub>',lv:'Level 2',ms:'Make fizz for the soda!',fact:'Plants breathe it in to make their food. It puts the fizz in soda.',a:[['O',18,35],['C',60,35],['O',102,35]],b:[[0,1,2],[1,2,2]]},
+{n:'Ammonia',f:'NH<sub>3</sub>',lv:'Level 3',ms:'Our plants need food!',fact:'Farmers use it to make fertiliser that helps food grow.',a:[['N',60,24],['H',28,50],['H',60,62],['H',92,50]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+{n:'Methane',f:'CH<sub>4</sub>',lv:'Level 3',ms:'Light up the cooking stove!',fact:'It is the gas in many cooking stoves. Cows burp it out too!',a:[['C',60,35],['H',60,8],['H',26,35],['H',94,35],['H',60,62]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]}];
+const draw=m=>{let s='';for(const[i,j,o]of m.b){const[,x1,y1]=m.a[i],[,x2,y2]=m.a[j];if(!o){s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5A6B92" stroke-width="2.5" stroke-dasharray="4 4"/>`;continue}const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L,py=dx/L;for(let k=0;k<o;k++){const off=(k-(o-1)/2)*5;s+=`<line x1="${x1+px*off}" y1="${y1+py*off}" x2="${x2+px*off}" y2="${y2+py*off}" stroke="#16295E" stroke-width="2.5" stroke-linecap="round"/>`}}return `<svg viewBox="2 -6 116 82" aria-hidden="true">${s}${m.a.map(([e,x,y])=>ball(x,y,R[e],e)).join('')}</svg>`};
+const rec=m=>m.a.map(x=>x[0]).sort((p,q)=>'CNNaOHCl'.indexOf(p)-'CNNaOHCl'.indexOf(q)).map(e=>`<span class="ball ${e}">${e}</span>`).join('');
+document.getElementById('mols').innerHTML=MOLS.map(m=>`<tr><td><div class="mol">${draw(m)}<div><b>${m.n}</b>${m.f}</div></div></td><td><div class="rec">${rec(m)}</div></td><td>"${m.ms}"</td><td>${m.fact}</td><td class="lvl">${m.lv}</td></tr>`).join('');
+
+/* atoms + moods */
+document.getElementById('atoms').innerHTML=[['H','Hydrogen'],['O','Oxygen'],['C','Carbon'],['N','Nitrogen'],['Na','Sodium'],['Cl','Chlorine']].map(([e,n])=>`<figure><span class="ball ${e}">${e}</span><figcaption>${n}</figcaption></figure>`).join('');
+document.getElementById('robos').innerHTML=[['happy','Happy'],['think','Thinking'],['hint','Hinting'],['cheer','Cheering'],['oops','Oops']].map(([m,n])=>`<div>${robo(m)}<div>${n}</div></div>`).join('');
+
+/* motion */
+const MOTION=[['Splash','Logo pops, letters bounce in, Robo zooms up and waves, a happy jingle','3 s'],['Pick an atom','Atom squishes, then follows the finger with a little tilt and a "pop"','0.15 s'],['Drop in flask','Splash ripple, bubbles rise, "blup" sound','0.3 s'],['Press MIX','Flask shakes and swirls, liquid glows','0.6 s'],['Molecule made','Atoms fly into place, bonds draw in, molecule spins once, confetti, Robo high-five, +1 flies to the score','2.2 s'],['Wrong mix','Soft grey puff, flask wobbles, Robo scratches his head, atoms hop back','0.8 s'],['Hint','Robo leans in, speech bubble pops, the needed atom glows and bounces until used','loops'],['Streak 3 / 5 / 7','Flame on the score, Robo does a spin, rising "ding"','1 s'],['Last 10 seconds','Timer turns orange and pulses with a soft tick, Robo says "Quick quick!"','10 s'],['Round end','"Time!" whistle, score counts up, stars drop one by one with rising chimes','3 s'],['Leaderboard','Your row slides in under a spotlight sweep, crown bounces on the #1 row','1 s'],['Robo, always','Blinks, gently bobs and looks toward the atom you are holding','idle']];
+document.getElementById('motion').innerHTML=MOTION.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+document.getElementById('nextRobo').innerHTML=robo('hint','Robo pointing at the next steps');
+}
+</script>
+<script>{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};lab();new MutationObserver(lab).observe(document,{childList:true,subtree:true})}</script>
+</body>
+</html>

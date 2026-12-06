@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natton's Lab Mockups</title>
+<link rel="stylesheet" href="shared/lab.css">
+<style>
+html,body{overflow:auto;height:auto;user-select:text}
+body{background:var(--sky)}
+.top{background:var(--navy);color:#fff;padding:28px max(4vw,16px)}
+.top .in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.top img{height:54px;border-radius:14px;background:#fff;padding:6px 12px}
+.top h1{font-size:clamp(32px,4vw,46px)}
+.top p{margin:6px 0 0;color:#CFE0FF;max-width:70ch}
+.top .robo{width:84px;margin-left:auto}
+main{max-width:1400px;margin:0 auto;padding:28px max(4vw,16px) 60px;display:flex;flex-direction:column;gap:34px}
+.scr{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+.scr header{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.scr h2{font-size:30px}
+.scr h2 span{color:var(--blue)}
+.scr header p{margin:0;color:var(--soft);font-weight:600;flex:1;min-width:240px}
+.scr header a{font-weight:800;color:var(--blue);text-decoration:none;background:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
+.dev{display:flex;flex-direction:column;gap:8px}
+.dev .lbl{font-weight:800;font-size:14px;color:var(--soft)}
+.frame{position:relative;overflow:hidden;border-radius:16px;background:var(--navy);border:6px solid var(--navy);box-shadow:0 8px 0 #C6D8F0}
+.frame.lap{aspect-ratio:1366/768}
+.frame.ph{aspect-ratio:390/844;border-radius:30px;border-width:8px}
+.frame iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.frame.lap iframe{width:1366px;height:768px}
+.frame.ph iframe{width:390px;height:844px}
+.frame a{position:absolute;inset:0;z-index:2}
+@media (max-width:760px){.scr{grid-template-columns:1fr}.dev.phone{max-width:260px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="../../public/assets/brand/skillx-junior-wordmark.jpg" alt="Natton SkillX Junior">
+  <div><h1>Natton's Lab: screen mockups</h1><p>All 8 screens with their animations running, at laptop size (1366×768) and phone size (390×844). Click any preview to open it full size. Arrow keys move between screens there.</p></div>
+  <div data-robo="wave"></div>
+</div></header>
+<main id="list"></main>
+<script>
+{
+  const S = [
+    ['01-splash','Splash','"NATTON SkillX Junior presents… NATTON\'S LAB". Letters bounce in, Robo zooms up and waves.'],
+    ['02-meet-robo','Meet Robo','Robo says hi, the 3-step how-to-play picture, and the Easy / Challenge choice.'],
+    ['03-game','Main game','Mission card, flask with atoms, MIX button, atom tray, timer, team score and the molecule shelf.'],
+    ['04-hint','Hint','Robo leans in with the recipe, the missing slot pulses, Hydrogen glows and bounces in the tray.'],
+    ['05-success','Success','Atoms fly together, bonds draw in, WATER! bounces in, confetti, fun fact and a high-five.'],
+    ['06-wrong-combo','Wrong combo','A soft puff, the flask wobbles, the extra Oxygen hops with a "−", Hydrogen gets a "+1". No red, no buzzers.'],
+    ['07-round-end','Round end','"TIME!", the score counts up, stars drop in, then the name box slides in.'],
+    ['08-leaderboard','Leaderboard','Podium with a crown for #1, your row under a spotlight, and an auto-return countdown.']
+  ];
+  document.getElementById('list').innerHTML = S.map(([f,n,d],i)=>`<section class="scr">
+    <header><h2><span>${i+1}.</span> ${n}</h2><p>${d}</p><a href="${f}.html">Open full size</a></header>
+    <div class="dev"><span class="lbl">Laptop · 1366×768</span><div class="frame lap"><iframe src="${f}.html" title="${n}, laptop" loading="lazy" tabindex="-1"></iframe><a href="${f}.html" aria-label="Open ${n} full size"></a></div></div>
+    <div class="dev phone"><span class="lbl">Phone · 390×844</span><div class="frame ph"><iframe src="${f}.html" title="${n}, phone" loading="lazy" tabindex="-1"></iframe><a href="${f}.html" aria-label="Open ${n} full size"></a></div></div>
+  </section>`).join('');
+  const fit = new ResizeObserver(es => es.forEach(e => {
+    const fr = e.target, ifr = fr.querySelector('iframe');
+    ifr.style.transform = `scale(${fr.clientWidth / parseInt(getComputedStyle(ifr).width)})`;
+  }));
+  document.querySelectorAll('.frame').forEach(f => fit.observe(f));
+}
+</script>
+<script src="shared/art.js"></script>
+</body>
+</html>
