@@ -103,7 +103,8 @@ NL.game = (function () {
   }
 
   function tick() {
-    const now = performance.now(), dt = Math.min(0.5, (now - lastT) / 1000);
+    /* real elapsed time, so a tab in the background (where timers slow down) stays in step with the server */
+    const now = performance.now(), dt = Math.min(120, (now - lastT) / 1000);
     lastT = now;
     if (!S.running || S.paused) return;
     S.timeLeft -= dt;
@@ -162,7 +163,8 @@ NL.game = (function () {
   /* answers that are part of the game (not errors) */
   function handle(e) {
     if (!S.running && !(e && e.code === 'too_fast')) return;
-    if (e && (e.code === 'time_up' || e.code === 'round_over' || e.code === 'old_round')) return;   // the time-up flow takes over
+    if (e && e.code === 'old_round') return;
+    if (e && (e.code === 'time_up' || e.code === 'round_over')) { if (S.running) timeUp(); return; }   // the server's clock ran out first
     if (e && e.code === 'too_fast') { ui.say(L.tooFast, 'oops', 2000); return; }
     fail(e);
   }

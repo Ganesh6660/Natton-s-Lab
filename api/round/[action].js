@@ -31,6 +31,8 @@ async function start(request) {
   const state = newRound(mode, now, champ);
   const id = randomUUID();
   await store.createRound({ id, mode, ip_hash: ip, state, points: 0, molecules: 0 });
+  /* now and then, tidy up rounds that were never finished (not waited for; a failure here doesn't matter) */
+  if (Math.random() < 0.02) store.pruneAbandoned(new Date(now - 86_400_000).toISOString()).catch(e => console.warn("prune:", e.message));
   return json({
     roundId: id, mission: missionView(state), startsInMs: COUNTDOWN_MS, roundMs: ROUND_MS,
     champ: champ ? { name: champ.name, points: champ.points } : null, status: status(state, now),

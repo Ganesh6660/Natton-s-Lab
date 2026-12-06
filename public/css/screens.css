@@ -211,7 +211,6 @@
 #scr-board .pod.empty .av{background:#22377A!important;color:#5A6FA6}
 #scr-board .list .none{color:#9FB4E0;font-weight:700;text-align:center;padding:24px;border:3px dashed #2D4794;border-radius:18px}
 #scr-board .ring{transition:stroke-dashoffset 1s linear}
-#scr-board [data-admin],#scr-splash [data-admin]{-webkit-touch-callout:none}
 #scr-splash .start .btn{cursor:pointer}
 #scr-meet .mode{cursor:pointer}
 
