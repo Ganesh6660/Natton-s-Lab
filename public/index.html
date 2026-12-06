@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#16295E">
 <title>Natton's Lab</title>
-<meta name="description" content="Build molecules with Robo, your AI lab buddy! A 90-second science game for Class 1 to 12 by NATTON SkillX Junior.">
+<meta name="description" content="Build molecules with Robo, your AI lab buddy! A 60-second science game for Class 1 to 12 by NATTON SkillX Junior.">
 <meta property="og:title" content="Natton's Lab: build molecules with Robo">
-<meta property="og:description" content="A 90-second science game for Class 1 to 12. Beat the champ on the leaderboard!">
+<meta property="og:description" content="A 60-second science game for Class 1 to 12. Beat the champ on the leaderboard!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nattons-lab.vercel.app/">
 <meta property="og:image" content="https://nattons-lab.vercel.app/assets/brand/skillx-x-icon.jpg">
@@ -18,10 +18,13 @@
 <link rel="stylesheet" href="css/season.css">
 <script src="js/season.js"></script>
 </head>
-<body>
+<body class="on-splash">
 
 <!-- sound + fullscreen (hidden during the game, which has its own sound button) -->
 <div class="corner">
+  <button class="icon-btn home-btn" id="homeBtn" type="button" aria-label="Home (start screen)" title="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h4.5v-5h3v5H18V10" fill="#FFC93C"/></svg>
+  </button>
   <button class="icon-btn mute-btn" type="button" aria-label="Sound on or off">
     <svg class="on" viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#16295E"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>
     <svg class="off" viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#16295E"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -64,7 +67,7 @@
 <!-- 2. MEET ROBO -->
 <section id="scr-meet" class="screen lab scroll-sm" aria-label="Meet Robo">
   <div class="meet">
-    <span class="meet-logo"><img src="assets/brand/skillx-junior-wordmark.jpg" alt="Natton SkillX Junior" draggable="false"></span>
+    <button class="meet-logo" id="meetLogo" type="button" aria-label="Natton SkillX Junior: go home"><img src="assets/brand/skillx-junior-wordmark.jpg" alt="" draggable="false"></button>
     <section class="hello">
       <div class="bubble" id="meetBubble"></div>
       <div data-robo="wave"></div>
@@ -78,7 +81,7 @@
         <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         <div class="st"><div class="pic"><div class="minimol" data-mol="h2o"></div><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#FFC93C" stroke="#16295E" stroke-width="1.5" stroke-linejoin="round"/></svg></div><b>Make it!</b></div>
       </div>
-      <div class="clock"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19.5" r="14.5" fill="#fff" stroke="#16295E" stroke-width="3"/><path d="M18 11.5v8l5 4" stroke="#1EC8E8" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="14" y="1" width="8" height="5" rx="2" fill="#16295E"/></svg>90 seconds. Faster builds and combos score more points. Can we beat the champ?</div>
+      <div class="clock"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19.5" r="14.5" fill="#fff" stroke="#16295E" stroke-width="3"/><path d="M18 11.5v8l5 4" stroke="#1EC8E8" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="14" y="1" width="8" height="5" rx="2" fill="#16295E"/></svg>60 seconds. Faster builds and combos score more points. Can we beat the champ?</div>
       <div class="modes">
         <button class="mode easy" type="button" data-mode="junior"><span class="ico"><span class="r"><span class="ball H">H</span><span class="ball H">H</span><span class="ball O">O</span></span></span><span><span class="big">Junior</span><span class="sub" style="display:block">Class 1–5 · Robo shows the recipe</span></span><kbd>J</kbd></button>
         <button class="mode chal" type="button" data-mode="pro"><span class="ico">?</span><span><span class="big">Pro</span><span class="sub" style="display:block">Class 6–12 · Clues only, boss molecules</span></span><kbd>P</kbd></button>
@@ -91,13 +94,13 @@
 <section id="scr-game" class="screen lab" aria-label="Game">
   <div class="game">
     <header class="topbar">
-      <div class="brandchip"><img src="assets/brand/skillx-x-icon.jpg" alt="SkillX" draggable="false"><b>Natton's Lab</b></div>
-      <div class="timer" id="timer" role="timer" aria-live="off"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19.5" r="14.5" fill="#fff" stroke="#16295E" stroke-width="3"/><path d="M18 11.5v8l5 4" stroke="#1EC8E8" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="14" y="1" width="8" height="5" rx="2" fill="#16295E"/></svg><div class="tbar"><i id="timerBar" style="--p:1"></i></div><b id="timerNum">90</b><small>s</small></div>
+      <button class="brandchip" id="brandHome" type="button" aria-label="Natton's Lab: go home"><img src="assets/brand/skillx-x-icon.jpg" alt="" draggable="false"><b>Natton's Lab</b></button>
+      <div class="timer" id="timer" role="timer" aria-live="off"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19.5" r="14.5" fill="#fff" stroke="#16295E" stroke-width="3"/><path d="M18 11.5v8l5 4" stroke="#1EC8E8" stroke-width="3.4" stroke-linecap="round" fill="none"/><rect x="14" y="1" width="8" height="5" rx="2" fill="#16295E"/></svg><div class="tbar"><i id="timerBar" style="--p:1"></i></div><b id="timerNum">60</b><small>s</small></div>
       <div class="champ" id="champ" aria-live="polite"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24L1 6l10 8 9-12 9 12 10-8-2 18z" fill="#FFC93C" stroke="#16295E" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="17" r="3" fill="#FF4B4B"/></svg><span class="ct"><span id="champTxt">Set the first record!</span><b id="champPts"></b></span></div>
       <div class="score" id="score"><span class="duo"><span class="you">You</span><span class="rb"><span data-robo="happy"></span></span></span><span class="lbl">You +<br>Robo</span><span class="num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#FFC93C" stroke="#16295E" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="scoreNum">0</span></span></div>
       <div class="streak" id="streak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c1 4 6.5 6 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3.2 2-5.4 3.2-6.4 0 2.2 1 3.4 2.3 3.4 0-3.3-1.3-6.4 1-9.5z" fill="#FFC93C" stroke="#fff" stroke-width="1.6"/><path d="M12 12c.6 2 3 3 3 5.2a3 3 0 0 1-6 0c0-1.4 1-2.4 1.6-2.8.2 1 .6 1.4 1.2 1.4 0-1.4-.4-2.6.2-3.8z" fill="#fff"/></svg><span class="txt" id="streakTxt">2 in a row!</span><b class="mult" id="streakMult"></b></div>
-      <button class="icon-btn quit-btn" id="quitBtn" type="button" aria-label="Quit this round (Esc)" title="Quit (Esc)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <button class="icon-btn quit-btn" id="quitBtn" type="button" aria-label="Home: leave this round (Esc)" title="Home (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v9.5h4.5v-5h3v5H18V10" fill="#FFC93C"/></svg>
       </button>
       <button class="icon-btn mute-btn" type="button" aria-label="Sound on or off (M)">
         <svg class="on" viewBox="0 0 24 24" fill="none" stroke="#16295E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#16295E"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -166,7 +169,7 @@
         <div data-robo="oops"></div>
         <h2 id="quitTitle">Leave this round?</h2>
         <p>Your points won't be saved. The clock keeps running!</p>
-        <div class="row"><button class="btn green" id="quitNo" type="button">Keep playing</button><button class="btn ghost" id="quitYes" type="button">Quit</button></div>
+        <div class="row"><button class="btn green" id="quitNo" type="button">Keep playing</button><button class="btn ghost" id="quitYes" type="button">Go home</button></div>
       </div>
     </div>
     <div class="overlay" id="timeup" hidden><div class="timeup">TIME!</div></div>

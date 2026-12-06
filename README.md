@@ -1,6 +1,6 @@
 # Natton's Lab
 
-A 90-second science game for kids: build molecules with **Robo**, your AI lab buddy.
+A 60-second science game for kids: build molecules with **Robo**, your AI lab buddy.
 Made by NATTON SkillX Junior. Played online on laptops and phones.
 
 - **Play:** https://nattons-lab.vercel.app
@@ -17,9 +17,10 @@ Supabase (Postgres).
    - Pro: formulas only at the start. From level 3 you get just a clue ("Light up the cooking stove!").
      Asking Robo for a hint halves that molecule's points. Boss molecules (level 4) are worth 500.
 3. Tap or drag atoms into the flask (it holds 8), then press **MIX!**
-4. Score as many points as you can in 90 seconds, then put your name on the board.
+4. Score as many points as you can in 60 seconds, then put your name on the board.
 5. After each molecule, Robo celebrates and shows a fun fact for 5 seconds (the clock stops). Tap to go on sooner.
-6. To leave in the middle of a round, press the **✕** button at the top (or Esc). Points from a round you quit aren't saved.
+6. **Home:** the house button at the top right (or Esc, or the logo) goes back to the start screen from any page.
+   In a round it asks first; points from a round you leave aren't saved.
 
 ### Points
 
@@ -38,7 +39,7 @@ Supabase (Postgres).
 | Space / Enter | MIX |
 | Backspace | Take out the last atom |
 | S | Skip mission |
-| Esc | Quit the round (asks first) |
+| Esc | Home (start screen); in a round it asks first |
 | M | Sound on/off |
 | F | Full screen |
 | J / P | Junior / Pro (on the Meet Robo screen) |
@@ -102,7 +103,7 @@ Snow stays off the play screen so nothing covers the atoms.
 
 The server runs every round ([`lib/engine.js`](lib/engine.js)):
 
-- It deals the molecules and keeps the 90-second clock. The clock stops during each celebration.
+- It deals the molecules and keeps the 60-second clock. The clock stops during each celebration.
 - MIX sends the atoms; the server checks them and works out the points (level, speed, combo,
   TURBO, Pro hint ×½). The browser only shows what the server says.
 - The answers stay on the server ([`lib/molecules.js`](lib/molecules.js)). In Pro clue mode the

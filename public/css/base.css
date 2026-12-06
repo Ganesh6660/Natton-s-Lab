@@ -126,6 +126,7 @@ img{max-width:100%}
 .corner{position:fixed;top:14px;right:14px;z-index:60;display:flex;gap:10px}
 .corner .icon-btn{box-shadow:0 4px 0 rgba(0,0,0,.18)}
 body.in-game .corner{display:none}
+body.on-splash .home-btn{display:none}
 .icon-btn .off{display:none}
 .muted .icon-btn .on{display:none}.muted .icon-btn .off{display:block}
 

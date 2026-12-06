@@ -67,6 +67,7 @@ test("combo ×1.5 at 3 in a row, Pro hint halves", () => {
   s.mission.id = "h2";
   assert.equal(solve(s, 25_000).pts, 150);                   // 100 × 1.5
   E.next(s, s.revealUntil);
+  s.used = 0;
   s.mission.id = "h2";
   E.hint(s, go(s) + 10);
   const r = solve(s, 25_000);

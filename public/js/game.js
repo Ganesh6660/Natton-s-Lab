@@ -3,7 +3,7 @@
    (MIX, hint, skip) and shows the answers: the celebration, points, combos, TURBO TIME and
    the race against the champ. Adding and removing atoms stays instant, in the browser. */
 window.NL = window.NL || {};
-NL.ROUND_SECONDS = 90;
+NL.ROUND_SECONDS = 60;                // the server says the real length when a round starts
 
 NL.game = (function () {
   const ui = NL.ui, L = NL.LINES, api = NL.api;
@@ -74,6 +74,7 @@ NL.game = (function () {
     catch (e) { if (my === gen) fail(e); return; }
     if (my !== gen) return;                                    // left the screen meanwhile
 
+    if (data.roundMs) NL.ROUND_SECONDS = data.roundMs / 1000;
     S.champ = data.champ;
     ui.renderChamp(S.champ, 0, false);
     setMission(data.mission);

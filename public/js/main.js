@@ -10,7 +10,7 @@
   $('meetBubble').innerHTML = NL.LINES.greet;
 
   /* ---------- flow ---------- */
-  function goSplash() { game.stop(); ui.show('splash'); }
+  function goSplash() { closeQuit(); game.stop(); ui.show('splash'); }
   function goMeet(line) {
     closeQuit();
     game.stop();
@@ -34,8 +34,12 @@
   }
   function closeQuit() { $('quitBox').hidden = true; }
   $('quitBtn').addEventListener('click', askQuit);
+  $('brandHome').addEventListener('click', askQuit);
   $('quitNo').addEventListener('click', closeQuit);
-  $('quitYes').addEventListener('click', () => goMeet());
+  $('quitYes').addEventListener('click', goSplash);
+  /* Home: the house button (and the logo) go back to the start screen from anywhere */
+  $('homeBtn').addEventListener('click', goSplash);
+  $('meetLogo').addEventListener('click', goSplash);
 
   ui.onShow('end', () => {
     ui.renderEnd(lastResults);
@@ -126,6 +130,7 @@
         break;
       case 'end':
         if (k === 'Enter') saveScore();
+        if (k === 'Escape') goSplash();
         break;
       case 'board':
         if (k === 'Enter' || k === ' ') { ev.preventDefault(); goMeet(); }
